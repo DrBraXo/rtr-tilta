@@ -3297,7 +3297,7 @@ _src_patterns = [tok[2:] if tok.startswith("./") else tok for tok in re.findall(
 # may keep build logs; none of them belong to the private src archive.
 _tree_top = sorted(p.name for p in ROOT.iterdir()
                    if p.name not in ("build", "dist", "testbuild", ".DS_Store", "__pycache__",
-                                     ".git", ".gitignore", "LICENSE", "CHANGELOG.md", "docs")
+                                     ".git", ".gitignore", ".gitattributes", "LICENSE", "CHANGELOG.md", "docs")
                    and not re.fullmatch(r"tilta-.*\.zip", p.name) and not p.name.endswith(".log"))
 _not_in_src = [n for n in _tree_top if not any(__import__("fnmatch").fnmatch(n, pat) for pat in _src_patterns)]
 if _not_in_src:
