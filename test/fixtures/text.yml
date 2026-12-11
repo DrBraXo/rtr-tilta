@@ -1,0 +1,26 @@
+mapEditorPlayRightPanel:
+  button:
+    magic:
+      cullisGate:
+        text: "Cullis Gate"
+      crystalMotivator:
+        text: "Crystal Motivator"
+      essenceAltar:
+        text: "Essence Altar"
+object:
+  building:
+    cullisGate:
+      name:
+        text: "Cullis Gate"
+      description:
+        text: "A gate."
+    crystalMotivator:
+      name:
+        text: "Crystal Motivator"
+      description:
+        text: "Motivates."
+    essenceAltar:
+      name:
+        text: "Essence Altar"
+      description:
+        text: "An altar."

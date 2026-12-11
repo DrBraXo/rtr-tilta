@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.20.2
+
+The source code is public. No gameplay changes: same features and settings as 2.20.1.
+
+- The repository holds the mod's full source. The game classes the mod edits are decompiled from
+  your own copy of the game by `prepare.sh` and patched by `patch.py`; see "Building from source"
+  in the README.
+- The first version's seven files moved from Fernflower to CFR, so the whole build needs a single
+  decompiler. Every class was compared with the previous build: the mod's edits are the same; only
+  equivalent decompiler constructs in vanilla code and the line-number tables differ.
+
 ## 2.20.1
 
 Fixes from a code review:

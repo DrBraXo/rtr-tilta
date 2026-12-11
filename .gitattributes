@@ -1,0 +1,3 @@
+# Line endings matter here: .ps1 and .bat must keep CRLF (Windows), .command and .sh LF.
+# Store every file exactly as it is, no conversion.
+* -text

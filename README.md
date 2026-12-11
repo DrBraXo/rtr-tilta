@@ -1,4 +1,4 @@
-# Tilta for Rise to Ruins
+# Tilta 2.20.2 for Rise to Ruins
 
 Tilta is an unofficial mod for [Rise to Ruins](https://store.steampowered.com/app/328080/)
 (Update 2d, the current Steam version). It adds tower tuning, seven new buildings, a target
@@ -47,15 +47,40 @@ Run `uninstall.bat` (Windows) or `./uninstall.command` (macOS, Linux). It puts t
 `Core.jar` back. Saves that contain Tilta buildings load only while Tilta is installed, so
 demolish those buildings first in saves you want to keep playing without the mod.
 
-## Source code
+## Building from source
 
-Tilta patches the game's own classes, and its build tree currently contains decompiled game code,
-which is not ours to publish. The source will appear here once the build works from your own copy
-of the game instead.
+Tilta edits some of the game's own classes. This repository holds only the mod's code: the game
+classes it edits are decompiled on your machine from your own copy of the game, and `patch.py`
+applies the mod's edits to them. Decompiled game code never leaves your machine (`.gitignore`).
+
+Requirements: bash, Python 3, `zip` and `unzip`, a JDK 9 or newer (it builds Java 8 bytecode),
+[CFR 0.152](https://github.com/leibnitz27/cfr/releases/tag/0.152) and Rise to Ruins Update 2d.
+
+    bash prepare.sh "<game folder>/Core.jar" cfr-0.152.jar
+    bash build.sh
+
+If Tilta is already installed, pass `Core.jar.vanilla` from the game folder instead of `Core.jar`.
+`prepare.sh` checks that the jar is vanilla Update 2d and that CFR is exactly 0.152: the patch
+anchors match that version's output. `build.sh` leaves the mod in `dist/`: the full `Core.jar`, the
+delta and manifest the installers use, and the configurator. `bash run-tests.sh` runs the self-tests
+and checks (Pillow is needed for the sprite checks).
+
+What is where:
+
+- `src/rtr/tilta/`: the mod's systems (settings, targeting, aura, foreman, profiler, texts);
+  the new buildings, their flags and missiles live next to the game's own classes in `src/rtr/`.
+- `patch.py`: every edit of a game class, as anchor and replacement text against CFR output.
+  The anchors are small fragments of decompiled game code, as in any source patch.
+  `vanilla-classes.txt` lists the game classes it touches.
+- `configurator/`, `config/schema.json`: the settings window and the settings it shows.
+- `install.*`, `uninstall.*`, `make_delta.py`, `stage-release.sh`, `package.sh`: release and installers.
+- `verify.py`, `test/`, `test-*.sh`, `sim_*.py`: checks, self-tests and small simulations.
+- `docs/DEVLOG.ru.md`: the development log in Russian, with design notes and post-mortems of every
+  bug that reached a player.
 
 ## Legal
 
 Rise to Ruins, its code and its art belong to its developer. Tilta is an unofficial fan mod and is
 not affiliated with or endorsed by the developer. Releases ship only the mod's changes; the
-installer applies them to your own copy of the game. The mod's own code is under the
-[MIT license](LICENSE).
+installer applies them to your own copy of the game, and the source build decompiles your own copy.
+The mod's own code is under the [MIT license](LICENSE); it does not cover the game.
