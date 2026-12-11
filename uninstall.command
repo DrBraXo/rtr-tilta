@@ -2,7 +2,7 @@
 # Tilta uninstaller (macOS and Linux): restores the vanilla Core.jar from the backup.
 # Run: double-click, or ./uninstall.command ["/path/to/Rise to Ruins"]
 # Mod assets, the configurator and tilta.properties stay in place: vanilla does not read them,
-# and a reinstall overwrites them anyway (README, the catapult's «Что под капотом»).
+# and a reinstall overwrites them anyway (docs/DEVLOG.ru.md, the catapult's «Что под капотом»).
 set -eu
 
 GAME="${1:-}"

@@ -12,7 +12,7 @@
 #   - vanilla-classes.txt (the list for prepare.sh) equals the set of vanilla files in src.
 #
 # Before 2.20.2 seven files of the first version were decompiled by Fernflower and taken from src
-# as is; in 2.20.2 their patch.py entries were rewritten for CFR - README,
+# as is; in 2.20.2 their patch.py entries were rewritten for CFR - docs/DEVLOG.ru.md,
 # «Исходники публичные: всё через CFR (2.20.2)». CFR is called with the game's nested jars on the
 # classpath (vanilla/libs, as in build.sh): without them it adds extra casts and the
 # «Could not load the following classes» header, and the text diverges.

@@ -106,7 +106,7 @@ SEMANTIC_CHECKS = {
     ],
     "rtr/gui/states/playstate/RightPanel.class": [
         b"panelSupportBeacon", b"panelCorpseReclaimer",
-        # TILTA-PATCH-16: the Soul Lantern button on the same Miscellaneous page
+        # TILTA-PATCH-16: the Soul Lantern button, on the Magic page since 2.20.3
         b"panelSoulLantern",
         b"panelWaterCatapult",
     ],
@@ -1548,7 +1548,7 @@ notes.append("радиус наших башен: круг и механика �
 #
 # Without allowDismantle the panel has no demolish button, and a placed Soul Lantern or
 # camp cannot be removed at all. It is also the only way to go back to vanilla with
-# a save: the vanilla game crashes on unknown tiles (see README).
+# a save: the vanilla game crashes on unknown tiles (see docs/DEVLOG.ru.md).
 _nd = []
 for _f in sorted((ROOT / "src/rtr/objects/objectflags").rglob("*Flags.java")):
     _tx = _f.read_text(encoding="utf-8")
@@ -1592,13 +1592,14 @@ if "sacrificeEssence(victim)" not in _st:
     fail("ванильная выдача не считается до жертвы — после неё моба уже нет")
 notes.append("мыт: процент от ванильной выдачи гейта, формула совпадает с ванилью")
 
-# --- 2.14.3: README does not promise that saves survive removing the mod.
-_readme = (ROOT / "README.md").read_text(encoding="utf-8")
+# --- 2.14.3: the devlog does not promise that saves survive removing the mod.
+# Since 2.20.3 the Russian log lives in docs/DEVLOG.ru.md; README.md is the English one for players.
+_readme = (ROOT / "docs/DEVLOG.ru.md").read_text(encoding="utf-8")
 # I look for the promise itself in the limitations list (an item starts with "- "), not the words:
 # the 2.14.3 section quotes the old line while telling that it was a lie.
 if re.search(r"^- .*сейвы не ломает", _readme, re.M):
-    fail("README обещает «сейвы не ломает» — ложь: ванильная игра падает на тайлах наших построек")
-notes.append("README честен про сейвы и удаление мода")
+    fail("docs/DEVLOG.ru.md обещает «сейвы не ломает» — ложь: ванильная игра падает на тайлах наших построек")
+notes.append("docs/DEVLOG.ru.md честен про сейвы и удаление мода")
 
 # --- 2.15.0: both zoom-out places in the game go through TiltaZoom.
 #
@@ -3293,11 +3294,11 @@ if "Core\\.jar$" not in _pkg:
 _src_copy = "\n".join(ln for ln in _pkg.splitlines() if re.match(r'\s*cp (-r )?[^\n]*"\$STAGE/src/"', ln))
 _src_patterns = [tok[2:] if tok.startswith("./") else tok for tok in re.findall(r"[^\s\"]+", _src_copy)
                  if tok not in ("cp", "-r", "$STAGE/src/")] + ["vanilla", "SOURCE-ARCHIVE-DO-NOT-INSTALL.txt"]
-# The public repository adds its own files (license, changelog, docs, git) and a contributor
-# may keep build logs; none of them belong to the private src archive.
+# The public repository adds its own files (license, changelog, git) and a contributor
+# may keep build logs; none of them belong to the private src archive. docs/ is part of the tree.
 _tree_top = sorted(p.name for p in ROOT.iterdir()
                    if p.name not in ("build", "dist", "testbuild", ".DS_Store", "__pycache__",
-                                     ".git", ".gitignore", ".gitattributes", "LICENSE", "CHANGELOG.md", "docs")
+                                     ".git", ".gitignore", ".gitattributes", "LICENSE", "CHANGELOG.md")
                    and not re.fullmatch(r"tilta-.*\.zip", p.name) and not p.name.endswith(".log"))
 _not_in_src = [n for n in _tree_top if not any(__import__("fnmatch").fnmatch(n, pat) for pat in _src_patterns)]
 if _not_in_src:
@@ -3325,6 +3326,15 @@ if _md_bad:
     fail("INSTALL.md: " + "; ".join(_md_bad[:4]))
 else:
     notes.append("INSTALL.md: ASCII, требования, три системы, конфигуратор, удаление, «не та версия»")
+
+# README.md ships in the player zip and is the front page on GitHub: English only.
+# The Russian log is docs/DEVLOG.ru.md (2.20.3).
+_readme_cyr = [i + 1 for i, ln in enumerate((ROOT / "README.md").read_text(encoding="utf-8").splitlines())
+               if re.search(r"[\u0400-\u04FF]", ln)]
+if _readme_cyr:
+    fail(f"README.md: кириллица в строках {_readme_cyr[:5]} — README для игроков по-английски, лог в docs/DEVLOG.ru.md")
+else:
+    notes.append("README.md по-английски, русский лог в docs/DEVLOG.ru.md")
 
 # Shell scripts must parse with the shell they will be run by: installers and
 # launchers with /bin/sh (dash on Debian/Ubuntu), build scripts with bash (3.2 on the mac).

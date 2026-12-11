@@ -101,7 +101,7 @@ public class WaterCatapultFlags extends ObjectFlags {
     protected void configConstruction() {
         this.mobGroup = MobBase.MobGroup.VILLAGER;
         // While an upgrade is being built, the tower works at the old stage: the whole working
-        // set, as in vanilla BowTowerFlags (the 2.1.9 lesson in README). The very
+        // set, as in vanilla BowTowerFlags (the 2.1.9 lesson in docs/DEVLOG.ru.md). The very
         // first construction stays inert.
         if (this.currentType != MapTilesLoader.TileSet.WATER_CATAPULT) {
             this.baseRange = BASE_RANGE;
@@ -183,7 +183,7 @@ public class WaterCatapultFlags extends ObjectFlags {
                 break;
         }
         // The fill-art flag is not set: the sheet has one column, a fill phase would crash
-        // getTileLayer (README, the section on fill art).
+        // getTileLayer (docs/DEVLOG.ru.md, the section on fill art).
     }
 
     /**

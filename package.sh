@@ -80,7 +80,7 @@ awk '{printf "%s\r\n", $0}' >> "$STAGE/src/SOURCE-ARCHIVE-DO-NOT-INSTALL.txt" <<
 Для установки нужен tilta-<версия>.zip — там установщики, дельта Core.jar,
 конфигуратор и спрайты. Здесь только код, тесты, патчер и арт-исходники.
 MARKER
-cp -r src test artsrc assets config configurator "$STAGE/src/"
+cp -r src test artsrc assets config configurator docs "$STAGE/src/"
 cp ./*.py ./*.sh install.* uninstall.* tilta.properties vanilla-classes.txt README.md INSTALL.md "$STAGE/src/"
 mkdir -p "$STAGE/src/vanilla"
 cp vanilla/Core.jar "$STAGE/src/vanilla/"

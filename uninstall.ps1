@@ -1,7 +1,7 @@
 ﻿# Tilta uninstaller for Windows: restores the vanilla Core.jar from backup.
 # English-only output, see the note at the top of install.ps1.
 # The mod's sprites, the configurator and tilta.properties stay in place: vanilla
-# does not read them, and a reinstall overwrites them anyway (as in README).
+# does not read them, and a reinstall overwrites them anyway (as in docs/DEVLOG.ru.md).
 
 param(
     [string]$GameDir = ""

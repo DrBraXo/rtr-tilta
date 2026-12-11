@@ -1199,12 +1199,15 @@ soul_anchor_right_panel = [
     ),
     (
         """            this.panelCorpseReclaimer.render(this.g, this.mouse, this.x, this.y + 28 + (yShift += this.panelRecombobulatorTower.getHeight()), this.object.objectCount(MapTilesLoader.TileSet.CORPSE_RECLAIMER, true), false, debug);
-            yShift += this.panelCorpseReclaimer.getHeight();""",
+            yShift += this.panelCorpseReclaimer.getHeight();
+            yShift = this.renderBlankPanels(3, this.x, this.y, yShift, this.g);""",
         """            this.panelCorpseReclaimer.render(this.g, this.mouse, this.x, this.y + 28 + (yShift += this.panelRecombobulatorTower.getHeight()), this.object.objectCount(MapTilesLoader.TileSet.CORPSE_RECLAIMER, true), false, debug);
             yShift += this.panelCorpseReclaimer.getHeight();
             // TILTA-PATCH-5
             this.panelSoulAnchor.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.SOUL_ANCHOR, true), false, debug);
-            yShift += this.panelSoulAnchor.getHeight();""",
+            yShift += this.panelSoulAnchor.getHeight();
+            // the anchor takes an empty cell itself: a page has six of them
+            yShift = this.renderBlankPanels(2, this.x, this.y, yShift, this.g);""",
     ),
 ]
 
@@ -2165,13 +2168,12 @@ soul_lantern_right_panel = [
         // TILTA-PATCH-2: corpse reclaimer build button""",
     ),
     (
-        """            yShift += this.panelSoulAnchor.getHeight();
-            yShift = this.renderBlankPanels(3, this.x, this.y, yShift, this.g);""",
-        """            yShift += this.panelSoulAnchor.getHeight();
-            // TILTA-PATCH-16: summoning house on the same Miscellaneous page
+        """            yShift += this.panelReliquary.getHeight();
+            yShift = this.renderBlankPanels(1, this.x, this.y, yShift, this.g);""",
+        """            yShift += this.panelReliquary.getHeight();
+            // TILTA-PATCH-16: summoning house in the last empty cell of Magic, after the Reliquary
             this.panelSoulLantern.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.SOUL_LANTERN, true), false, debug);
-            yShift += this.panelSoulLantern.getHeight();
-            yShift = this.renderBlankPanels(2, this.x, this.y, yShift, this.g);""",
+            yShift += this.panelSoulLantern.getHeight();""",
     ),
 ]
 
@@ -2573,14 +2575,15 @@ road_camp_right_panel = [
         // TILTA-PATCH-16: summoning house build button""",
     ),
     (
-        """            yShift += this.panelSoulLantern.getHeight();
-            yShift = this.renderBlankPanels(2, this.x, this.y, yShift, this.g);""",
-        """            yShift += this.panelSoulLantern.getHeight();
-            // TILTA-PATCH-21: road camp on the same Miscellaneous page
-            this.panelRoadCamp.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.ROAD_CAMP, true), false, debug);
-            // a page has six cells, as everywhere, and the camp took the last empty one: the seventh,
-            // extra one was left by the anchor (PATCH-5 did not take the empty cell for itself)
-            yShift += this.panelRoadCamp.getHeight();""",
+        """                this.panelMigrationWayStation.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.MIGRATION_WAY_STATION), false, debug);
+                yShift += this.panelMigrationWayStation.getHeight();
+                yShift = this.renderBlankPanels(5, this.x, this.y, yShift, this.g);""",
+        """                this.panelMigrationWayStation.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.MIGRATION_WAY_STATION), false, debug);
+                yShift += this.panelMigrationWayStation.getHeight();
+                // TILTA-PATCH-21: road camp on Civics, next to the Way Maker Shack (Skirmish: PATCH-48)
+                this.panelRoadCamp.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.ROAD_CAMP, true), false, debug);
+                yShift += this.panelRoadCamp.getHeight();
+                yShift = this.renderBlankPanels(4, this.x, this.y, yShift, this.g);""",
     ),
 ]
 
@@ -2705,15 +2708,19 @@ foreman_right_panel = [
                 yShift += this.panelForemanPost.getHeight();""",
     ),
     (
-        """                this.panelMigrationWayStation.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.MIGRATION_WAY_STATION), false, debug);
-                yShift += this.panelMigrationWayStation.getHeight();
-                yShift = this.renderBlankPanels(5, this.x, this.y, yShift, this.g);""",
-        """                this.panelMigrationWayStation.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.MIGRATION_WAY_STATION), false, debug);
-                yShift += this.panelMigrationWayStation.getHeight();
+        """                yShift += this.panelMigrationWayStation.getHeight();
+                // TILTA-PATCH-21: road camp on Civics, next to the Way Maker Shack (Skirmish: PATCH-48)
+                this.panelRoadCamp.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.ROAD_CAMP, true), false, debug);
+                yShift += this.panelRoadCamp.getHeight();
+                yShift = this.renderBlankPanels(4, this.x, this.y, yShift, this.g);""",
+        """                yShift += this.panelMigrationWayStation.getHeight();
                 // TILTA-PATCH-29: foreman lodge on the second Civics page
                 this.panelForemanPost.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.FOREMAN_POST, true), false, debug);
                 yShift += this.panelForemanPost.getHeight();
-                yShift = this.renderBlankPanels(4, this.x, this.y, yShift, this.g);""",
+                // TILTA-PATCH-21: road camp on Civics, next to the Way Maker Shack (Skirmish: PATCH-48)
+                this.panelRoadCamp.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.ROAD_CAMP, true), false, debug);
+                yShift += this.panelRoadCamp.getHeight();
+                yShift = this.renderBlankPanels(3, this.x, this.y, yShift, this.g);""",
     ),
 ]
 
@@ -4223,7 +4230,11 @@ build_toggle_right_panel = [
                          "this.y + 28 + (yShift += this.panelRecombobulatorTower.getHeight())"),
     _build_toggle_render("", "            ", "panelSoulAnchor", "SOUL_ANCHOR", "this.y + 28 + yShift"),
     _build_toggle_render("", "            ", "panelSoulLantern", "SOUL_LANTERN", "this.y + 28 + yShift"),
-    _build_toggle_render("", "            ", "panelRoadCamp", "ROAD_CAMP", "this.y + 28 + yShift"),
+    # the camp is on the second Civics page of both layouts: anchor on the line above
+    _build_toggle_render("                // TILTA-PATCH-21: road camp on Civics, next to the Way Maker Shack (Skirmish: PATCH-48)\n",
+                         "                ", "panelRoadCamp", "ROAD_CAMP", "this.y + 28 + yShift"),
+    _build_toggle_render("                this.backPage = GUIEnums.GUIPanelPage.RIGHT_CATEGORY_BUILD_1;\n",
+                         "                ", "panelRoadCamp", "ROAD_CAMP", "this.y + 28 + yShift"),
 ]
 
 build_toggle_play_state = [
@@ -4285,6 +4296,42 @@ build_toggle_hover = [
     }
 
     public ObjectFlags getHighlightedObject() {""",
+    ),
+]
+
+# --- SUMMONING HOUSE AND ROAD CAMP IN THEIR TABS (TILTA-PATCH-48, 2.20.3)
+# Both landed on Defense > Miscellaneous only because it had a free cell. The house now
+# goes to Magic (PATCH-16), the camp to Civics next to the Way Maker Shack and the foreman
+# lodge (PATCH-21). In Skirmish the first Civics page has no Courier Station and holds six
+# buildings with the lodge, so the camp opens a second page there, built like the
+# non-Skirmish one. Before PATCH-47: its toggle line rewrites the camp drawn here.
+civics_skirmish_second_page = [
+    (
+        """                this.lastPage = null;
+                this.nextPage = null;
+                this.backPage = GUIEnums.GUIPanelPage.RIGHT_CATEGORY_BUILD_1;
+                this.panelAncillary.render(""",
+        """                this.lastPage = null;
+                this.nextPage = GUIEnums.GUIPanelPage.RIGHT_CIVICS_2; // TILTA-PATCH-48: the road camp is on the second page
+                this.backPage = GUIEnums.GUIPanelPage.RIGHT_CATEGORY_BUILD_1;
+                this.panelAncillary.render(""",
+    ),
+    (
+        """                yShift += this.panelForemanPost.getHeight();
+            }
+        } else {""",
+        """                yShift += this.panelForemanPost.getHeight();
+            }
+            // TILTA-PATCH-48: the second Skirmish Civics page, only for the road camp
+            if (this.panelCurrentPage == GUIEnums.GUIPanelPage.RIGHT_CIVICS_2) {
+                this.lastPage = GUIEnums.GUIPanelPage.RIGHT_CIVICS_1;
+                this.nextPage = null;
+                this.backPage = GUIEnums.GUIPanelPage.RIGHT_CATEGORY_BUILD_1;
+                this.panelRoadCamp.render(this.g, this.mouse, this.x, this.y + 28 + yShift, this.object.objectCount(MapTilesLoader.TileSet.ROAD_CAMP, true), false, debug);
+                yShift += this.panelRoadCamp.getHeight();
+                yShift = this.renderBlankPanels(5, this.x, this.y, yShift, this.g);
+            }
+        } else {""",
     ),
 ]
 
@@ -4530,8 +4577,12 @@ if __name__ == "__main__":
     patch_extra(SRC / "rtr/spawning/SpawnModule.java", spawn_pressure, "TILTA-PATCH-15",
                 need_import="import rtr.tilta.Tilta;")
 
+    # --- summoning house to Magic, road camp to Civics: the Skirmish second Civics page (2.20.3)
+    patch_extra(SRC / "rtr/gui/states/playstate/RightPanel.java", civics_skirmish_second_page,
+                "TILTA-PATCH-48")
+
     # --- mod building toggles: menu, click, hover, placement (2.20.0).
-    #     Last: the anchors are lines that PATCH-2..43 have already inserted by this point.
+    #     Last: the anchors are lines that PATCH-2..48 have already inserted by this point.
     M47 = "TILTA-PATCH-47"
     patch_extra(SRC / "rtr/gui/states/playstate/RightPanel.java", build_toggle_right_panel, M47)
     patch_extra(SRC / "rtr/states/PlayState.java", build_toggle_play_state, M47)

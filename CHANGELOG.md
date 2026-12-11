@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.20.3
+
+- The Soul Lantern moved to the Magic page of the build menu, next to the Reliquary, and the Road
+  Camp moved to Civics, next to the Way Maker Shack. Both had landed on Defense > Miscellaneous only
+  because that was the next free cell. In Skirmish, Civics gets a second page for the camp.
+- The Foreman's Post focus modes follow the build tabs, so "Magic" now includes the Soul Lantern and
+  "Civics" the Road Camp; "Defense" no longer pushes them forward.
+- The README in the download is now English; the Russian development log lives in `docs/`.
+
 ## 2.20.2
 
 The source code is public. No gameplay changes: same features and settings as 2.20.1.

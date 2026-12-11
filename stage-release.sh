@@ -15,7 +15,7 @@ cd "$(dirname "$0")"
 DEST="${1:?usage: bash stage-release.sh <folder>}"
 
 # "source destination" pairs. The list is built from the repository, never from a previous
-# archive (README, 2.10.1: a list copied from the last release could not gain a file).
+# archive (docs/DEVLOG.ru.md, 2.10.1: a list copied from the last release could not gain a file).
 release_files() {
     for f in INSTALL.md README.md install.ps1 install.bat install.command \
              uninstall.ps1 uninstall.bat uninstall.command patch_localization.py tilta.properties; do
