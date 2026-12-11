@@ -4,6 +4,28 @@ Tilta is an unofficial mod for [Rise to Ruins](https://store.steampowered.com/ap
 (Update 2d, the current Steam version). It adds tower tuning, seven new buildings, a target
 choice for towers and a settings window. One release works on Windows, macOS and Linux.
 
+## About
+
+Hi! I wanted to give Rise to Ruins more to build and more to play with: new buildings and new
+mechanics. Personally, I wanted the game to lean more towards tower defense, with fewer moments
+where you have to deal with every enemy by hand.
+
+I built this mod and decompiled the game with the help of Claude Code. The ideas are mine, but
+without AI I would never have gotten into modding at all.
+
+The default settings are tuned for my own play style, and so far I'm the only one who has played
+with the mod. So suggestions, bug reports and anything that feels rough or unfinished are very
+welcome: just open an issue here.
+
+That's also why the mod comes with a configurator (thanks again, Claude Code): every setting has
+a description, its default and the vanilla value, so everyone can make the game interesting for
+themselves. The new towers make the game somewhat easier, so enemy pressure is raised by default.
+Turn it down or up to taste.
+
+And you can always go back to vanilla: the uninstaller restores the original game files 🙂
+(Saves that contain Tilta buildings need the mod to load, so demolish those buildings first if you
+want to keep playing such a save without it.)
+
 ## Features
 
 - **Tuning dials**: damage, firing range and attack speed of your towers, plus monster pressure
