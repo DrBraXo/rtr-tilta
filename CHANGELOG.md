@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.20.4
+
+- Building descriptions are shorter and fit every panel that shows them. The Soul Anchor's text ran
+  out of the build-menu panel, the Water Catapult's ran far outside the tooltip over a placed
+  building, and three upgrade texts overlapped "Construction Requirements" in the upgrade panel.
+  Lengths were measured with the game's own text wrapping; `verify.py` now rejects texts that would
+  not fit. A few claims that were no longer true were corrected: Soul Anchor upgrade timings,
+  Sanctuary rescues villagers only, and the Forge and Metronome beacons raise both bonuses.
+- At startup Tilta checks that its game classes in `Core.jar` are still its own, against checksums
+  written at build time. Another mod that patches `Core.jar`, such as RtR Additional Options, can
+  replace some of them. If it has, the game log lists them in `[tilta] WARNING:` lines with the fix.
+  Such mods cannot be combined with Tilta. README and INSTALL.md say so.
+- Configurator: the building switches' hints start with "When off," instead of a bare "Off:", which
+  read like the current state.
+- Build menu: descriptions of up to five lines get exactly the vanilla space again. Tilta's support
+  for longer texts had moved vanilla five-line descriptions 6 px down.
+
 ## 2.20.3
 
 - The Soul Lantern moved to the Magic page of the build menu, next to the Reliquary, and the Road

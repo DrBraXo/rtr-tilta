@@ -57,6 +57,12 @@ echo "==> сборка с нуля: свежий CFR + patch.py"
 echo "==> линк-чек собранного jar"
 java -Dfile.encoding=UTF-8 -cp "$ROOT/testbuild:$CP" LinkCheck "$ROOT/dist/Core.jar" "$ROOT/vanilla/libs" || fail=1
 
+echo "==> проверка целостности: классы Tilta подменены чужим модом, класс пропал, jar без манифеста"
+# Another mod written into Core.jar after Tilta silently takes Tilta's classes over;
+# TiltaIntegrity must name every one of them in the game log (2.20.4).
+java -Dfile.encoding=UTF-8 -cp "$ROOT/testbuild:$CP" IntegrityTest \
+     "$ROOT/dist/Core.jar" "$ROOT/dist/Core-delta.sha256" "$ROOT/vanilla/Core.jar" || fail=1
+
 if [ "$fail" != 0 ]; then
     echo "ЕСТЬ ПАДЕНИЯ"
     exit 1

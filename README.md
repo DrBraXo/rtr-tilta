@@ -1,4 +1,4 @@
-# Tilta 2.20.3 for Rise to Ruins
+# Tilta 2.20.4 for Rise to Ruins
 
 Tilta is an unofficial mod for [Rise to Ruins](https://store.steampowered.com/app/328080/)
 (Update 2d, the current Steam version). It adds tower tuning, seven new buildings, a target
@@ -32,7 +32,8 @@ want to keep playing such a save without it.)
   and monster health for difficulty. Changes apply while the game runs, no restart needed.
 - **New buildings**, most of them with upgrades:
   - **Support Beacon**: boosts the damage, attack speed and range of towers around it, paid in essence.
-  - **Water Catapult**: area water damage that slows monsters, ice at the top stage.
+  - **Water Catapult**: splash shots of dirty water that stop fire elementals regenerating; at the top
+    stage it throws ice, which slows fire elementals, specters and drones.
   - **Corpse Reclaimer**: clears corpses in its radius.
   - **Soul Anchor**: throws a random monster in its radius into a Cullis Gate, which turns it into essence.
   - **Road Camp**: speeds up road building around it.
@@ -57,6 +58,11 @@ The release does not contain the game's files. The installer rebuilds `Core.jar`
 vanilla `Core.jar` plus the mod's changes, checks every changed entry against its checksum, keeps
 the original as `Core.jar.vanilla`, and only then replaces the game's file. If anything does not
 match, it stops and changes nothing.
+
+Tilta replaces game classes inside `Core.jar`, so it cannot be combined with other mods that do the
+same, such as RtR Additional Options: whichever is installed last takes those classes over. If Tilta
+buildings show no description and cannot be placed, see Troubleshooting in
+[INSTALL.md](INSTALL.md#troubleshooting).
 
 ## Settings
 

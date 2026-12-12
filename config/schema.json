@@ -71,7 +71,7 @@
    "type": "bool",
    "default": true,
    "title": "Tower tuning enabled",
-   "description": "Off: your towers' damage, range and speed go back to vanilla. New buildings and fixes keep working."
+   "description": "When off, your towers' damage, range and speed go back to vanilla. New buildings and fixes keep working."
   },
   {
    "key": "difficulty.monsterPressure",
@@ -144,7 +144,7 @@
    "type": "bool",
    "default": true,
    "title": "Available to build",
-   "description": "Off: the Support Beacon leaves the build menu (a blank slot) and no new one can be placed. Beacons already built keep working; saves load as usual."
+   "description": "When off, the Support Beacon leaves the build menu (a blank slot) and no new one can be placed. Beacons already built keep working; saves load as usual."
   },
   {
    "key": "beacon.aura.damage.multiplier",
@@ -306,7 +306,7 @@
    "type": "bool",
    "default": true,
    "title": "Available to build",
-   "description": "Off: the Corpse Reclaimer leaves the build menu (a blank slot) and no new one can be placed. Reclaimers already built keep working; saves load as usual."
+   "description": "When off, the Corpse Reclaimer leaves the build menu (a blank slot) and no new one can be placed. Reclaimers already built keep working; saves load as usual."
   },
   {
    "key": "reclaimer.radius",
@@ -449,7 +449,7 @@
    "type": "bool",
    "default": true,
    "title": "Available to build",
-   "description": "Off: the Soul Anchor leaves the build menu (a blank slot) and no new one can be placed. Anchors already built keep working; saves load as usual."
+   "description": "When off, the Soul Anchor leaves the build menu (a blank slot) and no new one can be placed. Anchors already built keep working; saves load as usual."
   },
   {
    "key": "soulAnchor.radius",
@@ -569,7 +569,7 @@
    "type": "bool",
    "default": true,
    "title": "Available to build",
-   "description": "Off: the Water Catapult leaves the build menu (a blank slot) and no new one can be placed. Catapults already built keep working; saves load as usual."
+   "description": "When off, the Water Catapult leaves the build menu (a blank slot) and no new one can be placed. Catapults already built keep working; saves load as usual."
   },
   {
    "key": "catapult.damage.multiplier",
@@ -649,7 +649,7 @@
    "type": "bool",
    "default": true,
    "title": "Available to build",
-   "description": "Off: the Road Camp leaves the build menu (a blank slot) and no new one can be placed. Camps already built keep working; saves load as usual."
+   "description": "When off, the Road Camp leaves the build menu (a blank slot) and no new one can be placed. Camps already built keep working; saves load as usual."
   },
   {
    "key": "roadCamp.roadSpeedPercent",
@@ -681,7 +681,7 @@
    "type": "bool",
    "default": true,
    "title": "Available to build",
-   "description": "Off: the Foreman's Post leaves the build menu (a blank slot) and no new one can be placed. Posts already built keep working; saves load as usual."
+   "description": "When off, the Foreman's Post leaves the build menu (a blank slot) and no new one can be placed. Posts already built keep working; saves load as usual."
   },
   {
    "key": "foremanPost.maxBuildersPerSite",
@@ -753,7 +753,7 @@
    "type": "bool",
    "default": false,
    "title": "Available to build",
-   "description": "Off by default while the building is in beta. On: the Soul Lantern appears in the build menu. Lanterns already built work either way; saves load as usual."
+   "description": "Off by default while the building is in beta. When on, the Soul Lantern appears in the build menu. Lanterns already built work either way; saves load as usual."
   },
   {
    "key": "soulLantern.villageRange",
@@ -813,7 +813,7 @@
    "step": 1,
    "unit": "workers",
    "title": "Soul wardens",
-   "description": "Workers the lantern employs. With nobody inside it calls nobody."
+   "description": "Workers the lantern employs. They keep its tank full; with nobody inside it runs dry and the call weakens (Empty tank penalty)."
   },
   {
    "key": "soulLantern.workersPerUpgrade",

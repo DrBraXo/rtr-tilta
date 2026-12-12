@@ -33,8 +33,9 @@ DIST = ROOT / "dist/Core.jar"
 # what we actually compiled.
 BUILD = ROOT / "build"
 
-# The only non-class the build puts into the jar: the mod version for the configurator.
-MOD_RESOURCES = {"tilta/version.txt"}
+# The non-classes the build puts into the jar: the mod version for the configurator and
+# the class manifest for the startup integrity check (2.20.4).
+MOD_RESOURCES = {"tilta/version.txt", "tilta/classes.sha256"}
 _built = {
     str(f.relative_to(BUILD)).replace("\\", "/")
     for f in BUILD.rglob("*.class")
@@ -1852,16 +1853,55 @@ for _f in sorted((ROOT / "src/rtr").rglob("*.java")):
                  "текст вылезет из рамки поверх панели. Сократи, подробности — в README или описание постройки")
 if _tt_found < 3:
     fail(f"verify: нашлось всего {_tt_found} наших подсказок с текстом — разбор сломан (ждали T, G, F)")
-# Building description in the menu: the panel grows to fit the text (PATCH-6), but the screen is not
-# infinite. The longest one verified in the game is Soul Lantern, 541 characters.
+notes.append(f"подсказки кнопок ({_tt_found}) влезают в рамку игры")
+
+# Building descriptions must fit every panel that shows them (2.20.4). All three wrap with the
+# game's own Text.wrapString(text, BODY, 1, width), 15 px a line, and none of them grows its art:
+#   - build-menu hover panel (RightObjectDescriptionPanel, width 230), first stage only. PATCH-6
+#     moves the rows under the text down, so in 2.20.3 the 12-line Soul Anchor text pushed Range
+#     Generated, Desirability and Accepts Essence onto and below the bottom edge (the player's
+#     screenshot). That panel holds 9 lines: limit 8;
+#   - upgrade panel (vanilla SelectedObjectUpgradePanel, width 230), every later stage: a fixed
+#     81 px, so a sixth line runs into "Construction Requirements": limit 5;
+#   - map tooltip over a placed building (GUIToolTipOverlay, width 142), every stage: frames for
+#     1..12 lines, a 13th runs out of the frame (the Water Catapult report): limit 11.
+# Characters stand in for lines here: the exact count needs the game's font. Each cap is the
+# shortest text that breaks a line limit of its kind, minus one. Measured on 2026-12-12 with the
+# game's Text.wrapString on its JRE 1.8.0_202 and defaultEnglish (JDK 21 gives the same caps) over
+# every word-boundary prefix of the 305 vanilla building descriptions and the 27 of Tilta 2.20.3
+# and 2.20.4, 7581 texts:
+#   - first stage: 235 characters already wrap to 12 lines at width 142 (a prefix of the 2.20.3
+#     Soul Lantern text), so 234; at width 230 a 9th line needs at least 318;
+#   - later stages: 193 characters already wrap to 6 lines at width 230 (a prefix of the 2.20.3
+#     Conduit Beacon text), so 192.
+# How it was measured, in detail: docs/DEVLOG.ru.md, "Описания построек короче (2.20.4)".
+_DESC_FIRST_STAGE_MAX_CHARS = 234
+_DESC_LATER_STAGE_MAX_CHARS = 192
 sys.path.insert(0, str(ROOT))
 import patch_localization as _pl
+_desc_bad = []
 for _t in _pl.TOWERS:
-    for _st in _t["stages"]:
-        if len(_st[2]) > 560:
-            fail(f"patch_localization: описание {_t['key']}/{_st[0]} — {len(_st[2])} символов, "
-                 "больше проверенного в игре (541); панель меню может уйти за экран")
-notes.append(f"подсказки кнопок ({_tt_found}) влезают в рамку игры, описания построек не длиннее проверенного")
+    for _i, (_stage, _name, _desc) in enumerate(_t["stages"]):
+        _where = f"{_t['key']}/{_stage}"
+        # '~' is a line break for wrapString and '$' starts a colour code: either one breaks the
+        # characters-for-lines estimate; text.yml is written in latin1, so printable ASCII only.
+        if not all(" " <= _c <= "~" for _c in _desc) or "~" in _desc or "$" in _desc:
+            _desc_bad.append(f"{_where}: не печатный ASCII, «~» или «$» — «~» игра читает как перенос "
+                             "строки, «$» как код цвета, а text.yml пишется в latin1")
+        if _i == 0 and len(_desc) > _DESC_FIRST_STAGE_MAX_CHARS:
+            _desc_bad.append(f"{_where}: {len(_desc)} символов при пределе {_DESC_FIRST_STAGE_MAX_CHARS} "
+                             "для первой стадии — подсказка над постройкой на карте может не влезть в 11 "
+                             "строк и вылезет из рамки, а в меню строительства уйдут за рамку нижние строки. "
+                             "Сократи, подробности — в README или дневник")
+        elif _i > 0 and len(_desc) > _DESC_LATER_STAGE_MAX_CHARS:
+            _desc_bad.append(f"{_where}: {len(_desc)} символов при пределе {_DESC_LATER_STAGE_MAX_CHARS} "
+                             "для апгрейда — в панели апгрейда под текст ровно 5 строк, шестая налезет "
+                             "на Construction Requirements. Сократи, подробности — в README или дневник")
+for _b in _desc_bad:
+    fail(f"patch_localization: описание {_b}")
+if not _desc_bad:
+    notes.append(f"описания построек влезают в панели: первая стадия до {_DESC_FIRST_STAGE_MAX_CHARS} "
+                 f"символов, апгрейды до {_DESC_LATER_STAGE_MAX_CHARS} (меню, панель апгрейда, подсказка на карте)")
 
 # --- 2.17.2: focus for carriers (TILTA-PATCH-33). A vanilla carrier takes
 # a RANDOM needed resource; the focus moves the resources of its sites forward, after
@@ -3484,6 +3524,58 @@ else:
     _sl_groups = sum(1 for _m in _sl_modules if any(_s.get("group") for _s in _sl_settings if _s["module"] == _m))
     notes.append(f"схема и конфигуратор: {len(_sl_settings)} настроек в {len(_sl_modules)} модулях, все видны "
                  f"(без advanced), группы подряд ({_sl_groups} модулей с подзаголовком), подписи без эмодзи")
+
+# --- 2.20.4: startup integrity check of Tilta's classes (rtr.tilta.TiltaIntegrity).
+#
+# A mod written into Core.jar after Tilta takes the patched classes over without a sign: RtR
+# Additional Options replaced 8 of them, the menu still drew Tilta's buttons, but hovering showed
+# no description and clicking placed nothing. tilta/classes.sha256 in the jar lists the sha256 of
+# every mod class, and TiltaIntegrity compares them at the first config refresh. The list must be
+# exactly the classes of the delta: a class left out is never checked, a stale hash warns about an
+# intact class. The check starts before the config file is looked for, else without
+# tilta.properties it would never run.
+_ti_bad = []
+_ti_line = re.compile(r"([0-9a-f]{64})  (\S+\.class)")
+with zipfile.ZipFile(DIST) as _ti_jar:
+    _ti_jar_names = set(_ti_jar.namelist())
+    _ti_raw = _ti_jar.read("tilta/classes.sha256") if "tilta/classes.sha256" in _ti_jar_names else None
+if "rtr/tilta/TiltaIntegrity.class" not in _ti_jar_names:
+    _ti_bad.append("в dist/Core.jar нет rtr/tilta/TiltaIntegrity.class — проверять некому")
+_ti_want = {}
+if _DELTA_MANIFEST.is_file():
+    for _ln in _DELTA_MANIFEST.read_text(encoding="ascii", errors="replace").splitlines():
+        _m = _ti_line.fullmatch(_ln)
+        if _m:
+            _ti_want[_m.group(2)] = _m.group(1)
+if _ti_raw is None:
+    _ti_bad.append("в dist/Core.jar нет tilta/classes.sha256 — проверке целостности не с чем сверять")
+elif any(_c > 0x7F for _c in _ti_raw) or b"\r" in _ti_raw:
+    _ti_bad.append("tilta/classes.sha256 не ASCII с LF")
+else:
+    _ti_have = [_ti_line.fullmatch(_ln) for _ln in _ti_raw.decode("ascii").split("\n")
+                if _ln and not _ln.startswith("#")]
+    _ti_names = [_m.group(2) for _m in _ti_have if _m]
+    _ti_map = {_m.group(2): _m.group(1) for _m in _ti_have if _m}
+    if not all(_ti_have):
+        _ti_bad.append("в tilta/classes.sha256 строки не формата «sha256  класс»")
+    if _ti_names != sorted(_ti_names) or len(_ti_names) != len(_ti_map):
+        _ti_bad.append("tilta/classes.sha256 не отсортирован по имени или называет класс дважды")
+    if not _ti_want:
+        _ti_bad.append("в dist/Core-delta.sha256 нет классов — сверять не с чем")
+    elif _ti_map != _ti_want:
+        _ti_bad.append("tilta/classes.sha256 не совпадает с классами манифеста дельты: "
+                       f"нет {sorted(set(_ti_want) - set(_ti_map))[:3]}, лишние {sorted(set(_ti_map) - set(_ti_want))[:3]}, "
+                       f"другой sha256 у {sorted(_n for _n in set(_ti_map) & set(_ti_want) if _ti_map[_n] != _ti_want[_n])[:3]}")
+_ti_body = _method_body((ROOT / "src/rtr/tilta/Tilta.java").read_text(encoding="utf-8"), "refreshIfNeeded") or ""
+if not (0 <= _ti_body.find("nextCheckAt = now") < _ti_body.find("TiltaIntegrity.startOnce();")
+        < _ti_body.find("resolveFile()")):
+    _ti_bad.append("Tilta.refreshIfNeeded не зовёт TiltaIntegrity.startOnce() сразу после nextCheckAt, до поиска "
+                   "tilta.properties — без файла конфига проверка не запустится")
+if _ti_bad:
+    fail("проверка целостности: " + "; ".join(_ti_bad[:4]))
+else:
+    notes.append(f"проверка целостности: tilta/classes.sha256 в jar = {len(_ti_want)} классов манифеста дельты, "
+                 "TiltaIntegrity в jar, запуск из refreshIfNeeded до поиска конфига")
 
 for n in notes:
     print(f"  ok   {n}")

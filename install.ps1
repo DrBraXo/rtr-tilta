@@ -650,45 +650,45 @@ if (Test-Path -LiteralPath $assetsSrc) {
 # TILTA-GEN-LOC-BEGIN
 $locTowers = @(
     @{ Key = "corpseReclaimer"; Menu = "Corpse Reclaimer"; Stages = @(
-        @{ Id = "makeshift"; Name = "Makeshift Corpse Reclaimer"; Desc = "Pops corpses within its radius, exactly as poking them by hand does, releasing their essence. Ignores the living." },
+        @{ Id = "makeshift"; Name = "Makeshift Corpse Reclaimer"; Desc = "Pops monster corpses within its radius, exactly as poking them by hand does, releasing their essence. Ignores the living." },
         @{ Id = "base"; Name = "Corpse Reclaimer"; Desc = "Widens the radius and shortens the pause between corpses." },
         @{ Id = "established"; Name = "Established Corpse Reclaimer"; Desc = "Widens the radius further and shortens the pause between corpses again." },
         @{ Id = "fire"; Name = "Pyre Reclaimer"; Desc = "Burns each corpse instead of merely popping it, searing every monster standing beside the pyre. A corpse becomes a trap." },
         @{ Id = "ice"; Name = "Ossuary Reclaimer"; Desc = "Reaches one step further and works one step faster than any other reclaimer, and adds nothing beyond that. Pure throughput." },
-        @{ Id = "poison"; Name = "Barrow Reclaimer"; Desc = "Holds a rite over the dead it lays to rest, lifting the faith of every villager nearby and earning your god a little experience. The rite needs a corpse and keeps its own pause between readings, so it pays off where the dead actually fall. Produces no goods." }
+        @{ Id = "poison"; Name = "Barrow Reclaimer"; Desc = "Holds a rite over the dead it lays to rest, lifting the faith of every villager nearby and earning your god a little experience. Each rite needs a corpse, with a pause between rites." }
     )},
     @{ Key = "supportBeacon"; Menu = "Support Beacon"; Stages = @(
-        @{ Id = "makeshift"; Name = "Makeshift Support Beacon"; Desc = "Projects a resonance field that boosts the damage, firing speed AND firing range of nearby player towers, and keeps them from being distracted by mobs you are carrying with the grab spell. Consumes essence for every tower it covers, so a wide field needs a strong essence supply." },
+        @{ Id = "makeshift"; Name = "Makeshift Support Beacon"; Desc = "Boosts the damage, firing speed and range of your towers around it, and keeps them from being distracted by monsters you carry with the grab spell. Consumes essence for every tower it covers; without enough, it boosts nothing." },
         @{ Id = "base"; Name = "Support Beacon"; Desc = "Widens the field and adds a little more damage, firing speed and range to the towers it covers." },
         @{ Id = "established"; Name = "Established Support Beacon"; Desc = "Widens the field further and pushes the damage, firing speed and range bonus higher still." },
-        @{ Id = "fire"; Name = "Forge Beacon"; Desc = "Adds raw damage on top of everything an established beacon already gives. The firing speed bonus is unchanged." },
-        @{ Id = "ice"; Name = "Metronome Beacon"; Desc = "Adds rate of fire on top of everything an established beacon already gives. The damage bonus is unchanged." },
-        @{ Id = "lightning"; Name = "Conduit Beacon"; Desc = "Adds no further numbers, and instead pumps its own essence into any covered tower whose reserve has dropped below half. A bow tower firing without pause drains around seventeen thousand essence a day, so a dry tower is a real problem." }
+        @{ Id = "fire"; Name = "Forge Beacon"; Desc = "Adds raw damage on top of everything an established beacon already gives." },
+        @{ Id = "ice"; Name = "Metronome Beacon"; Desc = "Adds rate of fire on top of everything an established beacon already gives." },
+        @{ Id = "lightning"; Name = "Conduit Beacon"; Desc = "Pumps its own essence into any covered tower whose reserve has dropped below half." }
     )},
     @{ Key = "roadCamp"; Menu = "Road Camp"; Stages = @(
-        @{ Id = "makeshift"; Name = "Road Camp"; Desc = "A throwaway work camp. Way makers inside its radius lay and repair road in half the time, and take the road jobs inside it before the ones outside. Has no staff and no upgrades on purpose: it is a tool, not a workplace - put it where you are building, then tear it down. Camps do not stack, so a second one next to the first adds nothing. For reference, a Way Maker Shack gives ten percent; this gives fifty." }
+        @{ Id = "makeshift"; Name = "Road Camp"; Desc = "Way makers inside its radius get a 50% speed bonus to laying and repairing road, and take the road jobs there first. No staff, no upgrades: put it where you are building, then tear it down. Camps do not stack." }
     )},
     @{ Key = "foremanPost"; Menu = "Foreman's Post"; Stages = @(
-        @{ Id = "makeshift"; Name = "Foreman's Post"; Desc = "A site office with a blueprint table, a bell and a flag. While one stands, builders stop crowding a site: only as many go as there is work left, late ones turn back, and among equal-priority sites the nearest goes first. The chevron button in its panel sets a build focus: one build-menu tab (walls, defense, food, housing, civics, magic or industry) is built first, your build list stays as it is, and a blue chevron marks the post. No radius, no staff; a second one adds nothing. Paused or destroyed, builders go back to their old habits." }
+        @{ Id = "makeshift"; Name = "Foreman's Post"; Desc = "While it works, builders stop crowding a site: only as many go as there is work left, and the nearest of equal-priority sites goes first. Its chevron button picks a build-menu tab to build first. One covers the whole village." }
     )},
     @{ Key = "soulLantern"; Menu = "Soul Lantern"; Stages = @(
-        @{ Id = "makeshift"; Name = "Makeshift Soul Lantern"; Desc = "Calls wandering souls toward itself so you can find them without combing the map. Souls drift in on their own, keep wandering as they always did, and are neither held nor consumed - the lantern only gives them somewhere to gather. Soul wardens keep it running by praying here, which fills its tank: from half a tank up it calls at full strength, and as the tank runs dry the call fades, down to a quarter when empty. The building panel shows how strongly it calls right now. It is also the only place in the world that will store ghost dust." },
+        @{ Id = "makeshift"; Name = "Makeshift Soul Lantern"; Desc = "Calls wandering souls to gather near it, but neither holds nor consumes them. Soul wardens pray here to fill its tank: from half a tank up it calls at full strength, fading to a quarter when empty. The only place to store ghost dust." },
         @{ Id = "base"; Name = "Soul Lantern"; Desc = "Reaches considerably further and employs another warden." },
         @{ Id = "established"; Name = "Established Soul Lantern"; Desc = "Reaches furthest of all and holds a full complement of wardens. Souls from most of a settlement will find their way here." }
     )},
     @{ Key = "soulAnchor"; Menu = "Soul Anchor"; Stages = @(
-        @{ Id = "makeshift"; Name = "Makeshift Soul Anchor"; Desc = "Every ten seconds it rips a random enemy out of its radius and drops it into the nearest Cullis Gate, which sacrifices it for essence. Both the enemy and the gate must be within the anchor's radius. It spends essence from its own tank for every soul it takes, so keep it supplied - and it pays off only on prey worth more than the toll. Beware: gates overload when fed too fast, so the anchor stops feeding one that is already strained, and more gates mean a higher sustained rate." },
-        @{ Id = "base"; Name = "Soul Anchor"; Desc = "Cuts the pause between sacrifices from ten seconds to about 8.7." },
-        @{ Id = "established"; Name = "Established Soul Anchor"; Desc = "Cuts the pause between sacrifices to about 7.3 seconds." },
+        @{ Id = "makeshift"; Name = "Makeshift Soul Anchor"; Desc = "Tosses a random monster from its radius into a Cullis Gate in that radius; the gate sacrifices it for essence. Each soul costs essence from the anchor's own tank, more than weak monsters yield. Waits rather than overload the gate." },
+        @{ Id = "base"; Name = "Soul Anchor"; Desc = "Cuts the pause between sacrifices." },
+        @{ Id = "established"; Name = "Established Soul Anchor"; Desc = "Cuts the pause between sacrifices again." },
         @{ Id = "fire"; Name = "Maw Anchor"; Desc = "Feeds faster and sometimes drags a second enemy into the gate within the same cycle. The gate pays for the greed in instability." },
-        @{ Id = "ice"; Name = "Sanctuary Anchor"; Desc = "Still feeds the gate, and once per cycle it also snatches a badly wounded villager or golem out of danger, setting them down on the calmest tile inside its radius." },
+        @{ Id = "ice"; Name = "Sanctuary Anchor"; Desc = "Still feeds the gate, and once per cycle it also snatches a badly wounded villager out of danger, setting them down on the calmest tile inside its radius." },
         @{ Id = "lightning"; Name = "Toll Anchor"; Desc = "Every sacrifice yields half as much essence again as the gate normally gives for it, and the gate takes only half the usual instability, so a single gate survives much longer under the anchor." }
     )},
     @{ Key = "waterCatapult"; Menu = "Water Catapult"; Stages = @(
-        @{ Id = "makeshift"; Name = "Makeshift Water Catapult"; Desc = "Lobs dirty water over walls and soaks every monster on the 3x3 patch where the shot lands; a soaked fire elemental cannot regenerate. It cannot aim closer than three tiles. Water masters carry the water to it, ten shots a bucket, and it adds one water master job of its own. Farms and the water purifier always come first: water reaches the catapult only once they are full, and buckets delivered to it stay there. From Upgrade 1 it also refills itself in the rain. The ice upgrade throws ice and burns essence." },
+        @{ Id = "makeshift"; Name = "Makeshift Water Catapult"; Desc = "Lobs dirty water over walls, hitting every monster on a 3x3 patch; soaked fire elementals stop regenerating. Cannot aim closer than three tiles. Water masters fill it, ten shots a bucket, but only once farms and purifiers are full." },
         @{ Id = "base"; Name = "Water Catapult"; Desc = "Hits harder, reloads faster and holds more water. From now on it also refills itself while it rains, about one shot every 13 seconds of rain, without taking water from anyone." },
         @{ Id = "established"; Name = "Established Water Catapult"; Desc = "Hits harder and reloads faster again, and holds the most water." },
-        @{ Id = "ice"; Name = "Ice Catapult"; Desc = "Throws ice instead of water: heavier hits on the 3x3 core, a quarter of a hit on the ring around it, and the core slows fire elementals, specters and drones, which shrug off ordinary cold. Every ice shot burns 12 essence; with the tank empty it keeps throwing plain water." }
+        @{ Id = "ice"; Name = "Ice Catapult"; Desc = "Throws ice: heavier hits on the 3x3 core, a quarter of that on the ring around it, and the core slows even fire elementals, specters and drones. Ice costs essence; when out, it throws water." }
     )}
 )
 # TILTA-GEN-LOC-END

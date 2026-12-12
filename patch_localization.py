@@ -35,7 +35,7 @@ TOWERS = [
         "menu": "Corpse Reclaimer",
         "stages": [
             ("makeshift", "Makeshift Corpse Reclaimer",
-             "Pops corpses within its radius, exactly as poking them by hand does, releasing their essence. Ignores the living."),
+             "Pops monster corpses within its radius, exactly as poking them by hand does, releasing their essence. Ignores the living."),
             ("base", "Corpse Reclaimer",
              "Widens the radius and shortens the pause between corpses."),
             ("established", "Established Corpse Reclaimer",
@@ -45,7 +45,7 @@ TOWERS = [
             ("ice", "Ossuary Reclaimer",
              "Reaches one step further and works one step faster than any other reclaimer, and adds nothing beyond that. Pure throughput."),
             ("poison", "Barrow Reclaimer",
-             "Holds a rite over the dead it lays to rest, lifting the faith of every villager nearby and earning your god a little experience. The rite needs a corpse and keeps its own pause between readings, so it pays off where the dead actually fall. Produces no goods."),
+             "Holds a rite over the dead it lays to rest, lifting the faith of every villager nearby and earning your god a little experience. Each rite needs a corpse, with a pause between rites."),
         ],
     },
     {
@@ -53,17 +53,17 @@ TOWERS = [
         "menu": "Support Beacon",
         "stages": [
             ("makeshift", "Makeshift Support Beacon",
-             "Projects a resonance field that boosts the damage, firing speed AND firing range of nearby player towers, and keeps them from being distracted by mobs you are carrying with the grab spell. Consumes essence for every tower it covers, so a wide field needs a strong essence supply."),
+             "Boosts the damage, firing speed and range of your towers around it, and keeps them from being distracted by monsters you carry with the grab spell. Consumes essence for every tower it covers; without enough, it boosts nothing."),
             ("base", "Support Beacon",
              "Widens the field and adds a little more damage, firing speed and range to the towers it covers."),
             ("established", "Established Support Beacon",
              "Widens the field further and pushes the damage, firing speed and range bonus higher still."),
             ("fire", "Forge Beacon",
-             "Adds raw damage on top of everything an established beacon already gives. The firing speed bonus is unchanged."),
+             "Adds raw damage on top of everything an established beacon already gives."),
             ("ice", "Metronome Beacon",
-             "Adds rate of fire on top of everything an established beacon already gives. The damage bonus is unchanged."),
+             "Adds rate of fire on top of everything an established beacon already gives."),
             ("lightning", "Conduit Beacon",
-             "Adds no further numbers, and instead pumps its own essence into any covered tower whose reserve has dropped below half. A bow tower firing without pause drains around seventeen thousand essence a day, so a dry tower is a real problem."),
+             "Pumps its own essence into any covered tower whose reserve has dropped below half."),
         ],
     },
     {
@@ -71,7 +71,7 @@ TOWERS = [
         "menu": "Road Camp",
         "stages": [
             ("makeshift", "Road Camp",
-             "A throwaway work camp. Way makers inside its radius lay and repair road in half the time, and take the road jobs inside it before the ones outside. Has no staff and no upgrades on purpose: it is a tool, not a workplace - put it where you are building, then tear it down. Camps do not stack, so a second one next to the first adds nothing. For reference, a Way Maker Shack gives ten percent; this gives fifty."),
+             "Way makers inside its radius get a 50% speed bonus to laying and repairing road, and take the road jobs there first. No staff, no upgrades: put it where you are building, then tear it down. Camps do not stack."),
         ],
     },
     {
@@ -79,7 +79,7 @@ TOWERS = [
         "menu": "Foreman's Post",
         "stages": [
             ("makeshift", "Foreman's Post",
-             "A site office with a blueprint table, a bell and a flag. While one stands, builders stop crowding a site: only as many go as there is work left, late ones turn back, and among equal-priority sites the nearest goes first. The chevron button in its panel sets a build focus: one build-menu tab (walls, defense, food, housing, civics, magic or industry) is built first, your build list stays as it is, and a blue chevron marks the post. No radius, no staff; a second one adds nothing. Paused or destroyed, builders go back to their old habits."),
+             "While it works, builders stop crowding a site: only as many go as there is work left, and the nearest of equal-priority sites goes first. Its chevron button picks a build-menu tab to build first. One covers the whole village."),
         ],
     },
     {
@@ -87,7 +87,7 @@ TOWERS = [
         "menu": "Soul Lantern",
         "stages": [
             ("makeshift", "Makeshift Soul Lantern",
-             "Calls wandering souls toward itself so you can find them without combing the map. Souls drift in on their own, keep wandering as they always did, and are neither held nor consumed - the lantern only gives them somewhere to gather. Soul wardens keep it running by praying here, which fills its tank: from half a tank up it calls at full strength, and as the tank runs dry the call fades, down to a quarter when empty. The building panel shows how strongly it calls right now. It is also the only place in the world that will store ghost dust."),
+             "Calls wandering souls to gather near it, but neither holds nor consumes them. Soul wardens pray here to fill its tank: from half a tank up it calls at full strength, fading to a quarter when empty. The only place to store ghost dust."),
             ("base", "Soul Lantern",
              "Reaches considerably further and employs another warden."),
             ("established", "Established Soul Lantern",
@@ -99,15 +99,15 @@ TOWERS = [
         "menu": "Soul Anchor",
         "stages": [
             ("makeshift", "Makeshift Soul Anchor",
-             "Every ten seconds it rips a random enemy out of its radius and drops it into the nearest Cullis Gate, which sacrifices it for essence. Both the enemy and the gate must be within the anchor's radius. It spends essence from its own tank for every soul it takes, so keep it supplied - and it pays off only on prey worth more than the toll. Beware: gates overload when fed too fast, so the anchor stops feeding one that is already strained, and more gates mean a higher sustained rate."),
+             "Tosses a random monster from its radius into a Cullis Gate in that radius; the gate sacrifices it for essence. Each soul costs essence from the anchor's own tank, more than weak monsters yield. Waits rather than overload the gate."),
             ("base", "Soul Anchor",
-             "Cuts the pause between sacrifices from ten seconds to about 8.7."),
+             "Cuts the pause between sacrifices."),
             ("established", "Established Soul Anchor",
-             "Cuts the pause between sacrifices to about 7.3 seconds."),
+             "Cuts the pause between sacrifices again."),
             ("fire", "Maw Anchor",
              "Feeds faster and sometimes drags a second enemy into the gate within the same cycle. The gate pays for the greed in instability."),
             ("ice", "Sanctuary Anchor",
-             "Still feeds the gate, and once per cycle it also snatches a badly wounded villager or golem out of danger, setting them down on the calmest tile inside its radius."),
+             "Still feeds the gate, and once per cycle it also snatches a badly wounded villager out of danger, setting them down on the calmest tile inside its radius."),
             ("lightning", "Toll Anchor",
              "Every sacrifice yields half as much essence again as the gate normally gives for it, and the gate takes only half the usual instability, so a single gate survives much longer under the anchor."),
         ],
@@ -117,13 +117,13 @@ TOWERS = [
         "menu": "Water Catapult",
         "stages": [
             ("makeshift", "Makeshift Water Catapult",
-             "Lobs dirty water over walls and soaks every monster on the 3x3 patch where the shot lands; a soaked fire elemental cannot regenerate. It cannot aim closer than three tiles. Water masters carry the water to it, ten shots a bucket, and it adds one water master job of its own. Farms and the water purifier always come first: water reaches the catapult only once they are full, and buckets delivered to it stay there. From Upgrade 1 it also refills itself in the rain. The ice upgrade throws ice and burns essence."),
+             "Lobs dirty water over walls, hitting every monster on a 3x3 patch; soaked fire elementals stop regenerating. Cannot aim closer than three tiles. Water masters fill it, ten shots a bucket, but only once farms and purifiers are full."),
             ("base", "Water Catapult",
              "Hits harder, reloads faster and holds more water. From now on it also refills itself while it rains, about one shot every 13 seconds of rain, without taking water from anyone."),
             ("established", "Established Water Catapult",
              "Hits harder and reloads faster again, and holds the most water."),
             ("ice", "Ice Catapult",
-             "Throws ice instead of water: heavier hits on the 3x3 core, a quarter of a hit on the ring around it, and the core slows fire elementals, specters and drones, which shrug off ordinary cold. Every ice shot burns 12 essence; with the tank empty it keeps throwing plain water."),
+             "Throws ice: heavier hits on the 3x3 core, a quarter of that on the ring around it, and the core slows even fire elementals, specters and drones. Ice costs essence; when out, it throws water."),
         ],
     },
 ]
@@ -135,7 +135,7 @@ JOBS = [
         "key": "tiltaSoulWarden",
         "single": "Soul Warden",
         "plural": "Soul Wardens",
-        "description": "Keeps the rite at a Soul Lantern, which is what calls wandering souls toward it - an unstaffed lantern calls no one. Wardens also haul and store ghost dust, the one resource in the world that no other building will accept.",
+        "description": "Keeps the rite at a Soul Lantern, which keeps its tank full; without wardens the tank runs dry and the lantern calls more weakly. Wardens also haul and store ghost dust, which no other building will accept.",
     },
 ]
 

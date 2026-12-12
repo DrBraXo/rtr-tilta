@@ -15,6 +15,13 @@ The manifest (<out.sha256>) is plain text so a POSIX shell can read it without j
 
 Directory entries (names ending in "/") are listed too, with the sha256 of empty content,
 so that vanilla plus the delta has exactly the entry names of the built jar.
+
+    python3 make_delta.py --classes <vanilla Core.jar> <built Core.jar> <out file>
+
+writes the class manifest build.sh puts into Core.jar as tilta/classes.sha256: the same
+"<sha256>  <entry name>" lines for the .class entries of the delta only, without version
+and base, so it depends on class bytes alone. rtr.tilta.TiltaIntegrity checks them at startup
+and names in the game log any class another mod replaced.
 """
 import hashlib
 import sys
@@ -24,6 +31,11 @@ HEADER = (
     "# Tilta Core.jar delta: every entry of the built Core.jar that is new or differs from vanilla.\n"
     "# The installers copy the vanilla Core.jar named by 'base', inject these entries and check\n"
     "# each one against its sha256 below before the result replaces the game's Core.jar.\n"
+)
+CLASSES_HEADER = (
+    "# Tilta classes in Core.jar: the sha256 of every class the mod adds or changes.\n"
+    "# rtr.tilta.TiltaIntegrity compares them at startup and names in the game log\n"
+    "# every class that another mod replaced or removed.\n"
 )
 
 
@@ -61,14 +73,34 @@ def write_delta_zip(entries, out_path):
             out.writestr(info, data)
 
 
-def write_manifest(entries, version, base_sha, out_path):
-    lines = [HEADER, "version %s\n" % version, "base %s\n" % base_sha]
-    lines += ["%s  %s\n" % (sha256_bytes(data), info.filename) for info, data in entries]
+def entry_lines(entries):
+    return ["%s  %s\n" % (sha256_bytes(data), info.filename) for info, data in entries]
+
+
+def write_lines(lines, out_path):
     with open(out_path, "w", encoding="ascii", newline="\n") as out:
         out.writelines(lines)
 
 
+def write_manifest(entries, version, base_sha, out_path):
+    write_lines([HEADER, "version %s\n" % version, "base %s\n" % base_sha] + entry_lines(entries), out_path)
+
+
+def write_class_manifest(vanilla_path, built_path, out_path):
+    classes = [(info, data) for info, data in delta_entries(vanilla_path, built_path)
+               if info.filename.endswith(".class")]
+    if not classes:
+        sys.exit("make_delta.py: the built jar has no classes that differ from vanilla")
+    write_lines([CLASSES_HEADER] + entry_lines(classes), out_path)
+    print("  classes: %d mod classes listed for the startup integrity check" % len(classes))
+
+
 def main():
+    if sys.argv[1:2] == ["--classes"]:
+        if len(sys.argv) != 5:
+            sys.exit(__doc__)
+        write_class_manifest(*sys.argv[2:])
+        return
     if len(sys.argv) != 6:
         sys.exit(__doc__)
     vanilla_path, built_path, version, out_zip, out_manifest = sys.argv[1:]

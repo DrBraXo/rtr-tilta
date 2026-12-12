@@ -1261,6 +1261,9 @@ missile_aura_fix = [
 # Construction Requirements header, and the text overlapped.
 # We compute the real height of the wrapped text and shift the block by it, but not
 # less than the old 81, so the layout of vanilla descriptions does not change at all.
+# The vanilla 81 is five lines of 15 px plus 6, so the padding is 6 as well: up to five
+# lines the block stays at 81, every further line adds 15. Until 2.20.4 the padding was
+# 12, and every five-line vanilla description (80 of them) pushed its panel 6 px down.
 description_height = [
     (
         # CFR put the +81 right into the argument of the next drawString; the anchor takes it too.
@@ -1272,11 +1275,12 @@ description_height = [
         // TILTA-PATCH-6: was alignY += 81 as a constant. wrapString separates lines
         // with ~, so the line count is computed the same way
         // GUIToolTipOverlay does when picking the tooltip frame.
+        // 81 = 5 lines * 15 px + 6, hence + 6: up to five lines the height stays the vanilla 81.
         int tiltaDescriptionHeight = 81;
         try {
             int tiltaLines = buildingDescription.split("~").length;
             int tiltaLineHeight = Text.getHeight(buildingDescription, Text.FontType.BODY, 1);
-            int tiltaNeeded = tiltaLines * tiltaLineHeight + 12;
+            int tiltaNeeded = tiltaLines * tiltaLineHeight + 6;
             if (tiltaNeeded > tiltaDescriptionHeight) {
                 tiltaDescriptionHeight = tiltaNeeded;
             }

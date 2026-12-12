@@ -47,6 +47,12 @@ schema["modVersion"] = sys.argv[1]
 json.dump(schema, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)' "$MOD_VERSION" "$DIST/tilta-settings.json"
 cp "$VANILLA" "$DIST/Core.jar"
 (cd "$BUILD" && zip -q -r "$DIST/Core.jar" .)
+# Startup integrity check (2.20.4): the sha256 of every mod class in the assembled jar.
+# rtr.tilta.TiltaIntegrity compares them with the classes the game really loads and names in the
+# game log any class another mod replaced. The file is a delta entry like tilta/version.txt, and
+# its content depends on class bytes only, so builds from the public sources still match ours.
+python3 make_delta.py --classes "$VANILLA" "$DIST/Core.jar" "$BUILD/tilta/classes.sha256"
+(cd "$BUILD" && zip -q "$DIST/Core.jar" tilta/classes.sha256)
 
 # The release does not ship the game's Core.jar (2.20.0): only entries that differ from vanilla,
 # and a manifest with the sha256 of each. The installers merge them into the player's vanilla Core.jar.

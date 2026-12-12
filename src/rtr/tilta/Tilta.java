@@ -1787,6 +1787,8 @@ public final class Tilta {
                     return;
                 }
                 nextCheckAt = now + RELOAD_INTERVAL_MS;
+                // Before the file lookup: the check must run without tilta.properties too.
+                TiltaIntegrity.startOnce();
 
                 File f = resolveFile();
                 if (f == null || !f.isFile()) {

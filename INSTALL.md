@@ -85,3 +85,9 @@ uninstall, demolish Tilta buildings in saves you want to keep playing.
   holds the game's own Java, or install Java 8 or newer.
 - **Names like `object.building.soulAnchor.name` in the game** (macOS, Linux): the
   text patch needs `python3`; install it and run the installer again.
+- **Tilta buildings show no description and cannot be placed**: another mod that
+  patches `Core.jar` (for example RtR Additional Options) was installed after Tilta
+  and replaced Tilta's classes. The game log (`logs/<date>.txt` in the game folder)
+  names them in lines starting with `[tilta] WARNING`. Verify the game files in
+  Steam as above, delete the other mod's files from the game folder, then run the
+  Tilta installer again.
