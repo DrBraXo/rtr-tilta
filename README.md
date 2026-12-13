@@ -1,4 +1,4 @@
-# Tilta 2.20.5 for Rise to Ruins
+# Tilta 2.20.6 for Rise to Ruins
 
 Tilta is an unofficial mod for [Rise to Ruins](https://store.steampowered.com/app/328080/)
 (Update 2d, the current Steam version). It adds tower tuning, seven new buildings, a target
@@ -39,7 +39,7 @@ want to keep playing such a save without it.)
   - **Soul Anchor**: throws a random monster in its radius into a Cullis Gate, which turns it into essence.
   - **Road Camp**: speeds up road building around it.
   - **Foreman's Post**: builders stop crowding onto a site that needs only a couple of hits, take the
-    nearest site first, and can focus on one build tab.
+    nearest site first, and can focus on one build tab or build in a completely random order.
   - **Soul Lantern** (beta, off by default): lures the souls of the dead toward it, so they are easier
     to resurrect.
 - **Target priority**: pick a favourite monster type for a tower right in its panel.

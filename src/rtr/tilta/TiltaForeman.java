@@ -269,7 +269,9 @@ public final class TiltaForeman {
      */
     public static void nearestWithinGroups(ArrayList<ObjectBase> list, final MobBase me) {
         try {
-            if (list == null || list.size() < 2 || me == null || !active()) {
+            // Completely random focus: the nearest site must not win, the shuffled order stands
+            if (list == null || list.size() < 2 || me == null || !active()
+                    || TiltaFocus.mode() == TiltaFocus.Mode.RANDOM) {
                 return;
             }
             final int mx = me.getTileX();

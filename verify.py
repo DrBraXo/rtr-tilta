@@ -1820,6 +1820,18 @@ if "active()" in re.sub(r"//.*|/\*[\s\S]*?\*/", "", _ap):
     fail("TiltaFocus.apply спрашивает TiltaForeman.active() — в sortPriorityList список прорабских пуст, фокус не включится никогда")
 if "isForemanPost(" not in _ap or "ObjectSubType.BUILT" not in _ap or "isPaused()" not in _ap:
     fail("TiltaFocus.apply: не ищет в списке достроенную прорабскую не на паузе")
+# (3b) Completely random (2.20.6): apply shuffles the common list once a Foreman's Post works, and
+#      the nearest-first sort of the builders stands aside, otherwise the nearest site wins again.
+_ap = _tfo[_tfo.find("public static void apply(ArrayList<ObjectBase> list)"):]
+_ap = _ap[:_ap.find("\n    }\n")]
+if "m == Mode.RANDOM" not in _ap or "Collections.shuffle(list, RANDOM_ORDER)" not in _ap:
+    fail("TiltaFocus.apply: режим Completely random не перемешивает общий список стройки")
+_tfm = (ROOT / "src/rtr/tilta/TiltaForeman.java").read_text(encoding="utf-8")
+_nw = _tfm[_tfm.find("public static void nearestWithinGroups("):]
+_nw = _nw[:_nw.find("\n    }\n")]
+if "TiltaFocus.Mode.RANDOM" not in _nw:
+    fail("TiltaForeman.nearestWithinGroups не уступает Completely random — строители снова пойдут к ближайшей стройке")
+notes.append("Completely random: общий список стройки перемешан, сортировка по расстоянию не вмешивается")
 # (4) Icon: on the Foreman's Office whenever the mode is not Default (the player's request), in
 #     the slot after pause/demolish; the ring is there too.
 _si = _tfo[_tfo.find("public static boolean showIconOn("):]

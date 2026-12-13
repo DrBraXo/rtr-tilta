@@ -894,6 +894,14 @@ public class TiltaSelfTest {
         check("сейв без ключа — Default", rtr.tilta.TiltaFocus.mode() == rtr.tilta.TiltaFocus.Mode.DEFAULT);
         rtr.tilta.TiltaFocus.load("NO_SUCH_MODE");
         check("мусор в сейве — Default", rtr.tilta.TiltaFocus.mode() == rtr.tilta.TiltaFocus.Mode.DEFAULT);
+        rtr.tilta.TiltaFocus.load("RANDOM");
+        check("Completely random из сейва", rtr.tilta.TiltaFocus.mode() == rtr.tilta.TiltaFocus.Mode.RANDOM);
+        check("подпись режима — Completely random", "Completely random".equals(rtr.tilta.TiltaFocus.Mode.RANDOM.label));
+        rtr.tilta.TiltaFocus.load("INDUSTRY");
+        rtr.tilta.TiltaFocus.cycle(false);
+        check("после Industry — Completely random", rtr.tilta.TiltaFocus.mode() == rtr.tilta.TiltaFocus.Mode.RANDOM);
+        check("Completely random не вкладка: башня в него не попадает",
+                rtr.tilta.TiltaFocus.categoryOf("BOW_TOWER") != rtr.tilta.TiltaFocus.Mode.RANDOM);
         rtr.tilta.TiltaFocus.load(null);
         int n = rtr.tilta.TiltaFocus.Mode.values().length;
         for (int i = 0; i < n; i++) {

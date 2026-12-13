@@ -1,8 +1,10 @@
 package rtr.tilta;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 import org.newdawn.slick.Image;
 import org.newdawn.slick.ImageBuffer;
@@ -51,6 +53,16 @@ import rtr.states.StateBase;
  * Only while there is a finished Foreman's Post that is not paused. Pause it or
  * demolish it and focus is off; the mode is remembered (the panel line says so).
  *
+ * COMPLETELY RANDOM (2.20.6)
+ *
+ * Not a tab: the common list is shuffled every tick instead of being sorted. A builder
+ * (AIBuildWork.findWorkNewBuilding) copies the list when it looks for work, takes the first
+ * site that needs what it can build and keeps that site until it is done, gone or crowded;
+ * it never re-reads the order on the way. So every new pick is random while started work
+ * is finished, and haulers likewise carry to a random site. TiltaForeman.nearestWithinGroups
+ * stands aside in this mode, otherwise the nearest site would win again. The cap on
+ * builders per site stays.
+ *
  * ICON
  *
  * Shown on every Foreman's Post whenever the mode is not Default: paused, under
@@ -70,7 +82,8 @@ public final class TiltaFocus {
         HOUSING("Housing"),
         CIVICS("Civics"),
         MAGIC("Magic"),
-        INDUSTRY("Industry");
+        INDUSTRY("Industry"),
+        RANDOM("Completely random");
 
         public final String label;
 
@@ -113,6 +126,8 @@ public final class TiltaFocus {
     };
 
     private static volatile Mode mode = Mode.DEFAULT;
+    /** Shuffles the common list in RANDOM mode; touched only by the game thread. */
+    private static final Random RANDOM_ORDER = new Random();
     private static Mode[] byOrdinal;
 
     private TiltaFocus() {
@@ -240,7 +255,14 @@ public final class TiltaFocus {
                     hits++;
                 }
             }
-            if (!post || hits == 0 || hits == n) {
+            if (!post) {
+                return;
+            }
+            if (m == Mode.RANDOM) {
+                Collections.shuffle(list, RANDOM_ORDER);
+                return;
+            }
+            if (hits == 0 || hits == n) {
                 return;
             }
             int[] order = partition(hit);
@@ -270,7 +292,8 @@ public final class TiltaFocus {
      */
     public static void preferFocusTypes(ArrayList<ResourceModule.ResourceType> types, Map<?, ?> validConstruction) {
         Mode m = mode;
-        if (m == Mode.DEFAULT || types == null || validConstruction == null || types.size() < 2) {
+        // RANDOM: vanilla already picks the resource at random, there is no tab to prefer
+        if (m == Mode.DEFAULT || m == Mode.RANDOM || types == null || validConstruction == null || types.size() < 2) {
             return;
         }
         try {
@@ -390,7 +413,7 @@ public final class TiltaFocus {
             ObjectBase o = list.get(i);
             if (o == null || o.getObjectFlags() == null || o.isPaused()
                     || o.getObjectFlags().getSubType() != ObjectBase.ObjectSubType.CONSTRUCTION
-                    || categoryOf(o.getObjectFlags().getBaseType()) != m) {
+                    || (m != Mode.RANDOM && categoryOf(o.getObjectFlags().getBaseType()) != m)) {
                 continue;
             }
             sites++;

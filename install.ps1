@@ -669,7 +669,7 @@ $locTowers = @(
         @{ Id = "makeshift"; Name = "Road Camp"; Desc = "Way makers inside its radius get a 50% speed bonus to laying and repairing road, and take the road jobs there first. No staff, no upgrades: put it where you are building, then tear it down. Camps do not stack." }
     )},
     @{ Key = "foremanPost"; Menu = "Foreman's Post"; Stages = @(
-        @{ Id = "makeshift"; Name = "Foreman's Post"; Desc = "While it works, builders stop crowding a site: only as many go as there is work left, and the nearest of equal-priority sites goes first. Its chevron button picks a build-menu tab to build first. One covers the whole village." }
+        @{ Id = "makeshift"; Name = "Foreman's Post"; Desc = "While it works, builders stop crowding a site: only as many go as there is work left, and the nearest of equal-priority sites goes first. Its chevron button picks a tab to build first, or Completely random. One covers the village." }
     )},
     @{ Key = "soulLantern"; Menu = "Soul Lantern"; Stages = @(
         @{ Id = "makeshift"; Name = "Makeshift Soul Lantern"; Desc = "Calls wandering souls to gather near it, but neither holds nor consumes them. Soul wardens pray here to fill its tank: from half a tank up it calls at full strength, fading to a quarter when empty. The only place to store ghost dust." },

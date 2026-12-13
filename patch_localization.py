@@ -79,7 +79,7 @@ TOWERS = [
         "menu": "Foreman's Post",
         "stages": [
             ("makeshift", "Foreman's Post",
-             "While it works, builders stop crowding a site: only as many go as there is work left, and the nearest of equal-priority sites goes first. Its chevron button picks a build-menu tab to build first. One covers the whole village."),
+             "While it works, builders stop crowding a site: only as many go as there is work left, and the nearest of equal-priority sites goes first. Its chevron button picks a tab to build first, or Completely random. One covers the village."),
         ],
     },
     {

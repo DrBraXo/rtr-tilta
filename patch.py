@@ -2966,7 +2966,7 @@ focus_panel = [
         // TILTA-PATCH-32: foreman lodge focus button
         this.tiltaFocus = new GUIRoundButton("tiltaFocus", "F", 1);
         this.tiltaFocus.setToolTip("Build focus",
-                "Left click: next build-menu tab. Right click: back. That tab is built first; your build list is not changed. Default: no focus.",
+                "Left click: next build-menu tab. Right click: back. That tab is built first; your build list is not changed. Completely random: builders pick any site. Default: no focus.",
                 ToolTipPosition.LEFT);
         this.tiltaFocus.setTiltaToolTipAbove(true);
         this.guiButtons.add(this.tiltaFocus);""",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.20.6
+
+- Foreman's Post: a "Completely random" focus mode, the last one on the chevron button. Builders and
+  haulers take construction sites in a random order, ignoring the build priorities and the
+  nearest-site rule. A builder keeps the site it picked until the work is done, so nothing is left
+  half-built by the shuffling. The cap on builders per site stays.
+
 ## 2.20.5
 
 - The Water Catapult's firing range is a setting, `catapult.range`, 15 tiles by default; it was a
