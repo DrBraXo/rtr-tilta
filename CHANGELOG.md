@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.20.7
+
+- The selected Ice Catapult panel fits again: the beacon line used to run off its bottom. The
+  catapult's damage is one "Damage" block with an Ice and a Water line instead of separate Charged
+  and Uncharged blocks, and Tilta's beacon and non-shooting-tower lines take 12 px like the other
+  text lines (Target keeps 16 for its icon). Vanilla towers keep their layout.
+
 ## 2.20.6
 
 - Foreman's Post: a "Completely random" focus mode, the last one on the chevron button. Builders and

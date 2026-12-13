@@ -2298,7 +2298,7 @@ utility_and_aura_panel = [
                             FontType.BODY,
                             1
                         );
-                        row3ListY += 16;
+                        row3ListY += 12; // a text line: 12 like the rest, Target keeps 16 for its icon (2.20.7)
                     }
 
                     // TILTA-PATCH-20: under a beacon we show before -> after.
@@ -2313,7 +2313,7 @@ utility_and_aura_panel = [
                             FontType.BODY,
                             1
                         );
-                        row3ListY += 16;
+                        row3ListY += 12; // a text line, see the one above (2.20.7)
                     }
                 }
 """,
@@ -4303,6 +4303,43 @@ build_toggle_hover = [
     ),
 ]
 
+# --- WATER CATAPULT DAMAGE IN ONE BLOCK (TILTA-PATCH-49, 2.20.7)
+# The ice catapult has a second missile (plain water while the tank is empty), so the vanilla
+# panel drew two headed blocks, Charged and Uncharged Damage, each with a gap after it. Our lines
+# (multipliers, water/ice/rain, Target, the beacon aura) sit under them, and the last one ran out
+# of the panel. The catapult is ours: one "Damage" heading over both lines saves a heading and a
+# gap, 28 px. Vanilla towers with a second missile keep the vanilla layout. Applied last: the
+# anchors are the final text of this block.
+catapult_damage_block = [
+    (
+        """                        if (towerSubMissile != null) {
+                            this.font.drawString(this.x + 315, this.y + row3ListY + 31, Text.getText("playSelectedObjectPanel.chargedDamage"), Text.FontType.BODY, 2);
+""",
+        """                        // TILTA-PATCH-49: the water catapult gets one Damage block, Ice and the Water it throws
+                        // without essence: two headings and two gaps did not fit above our own lines.
+                        boolean tiltaOneBlock = selectedObject.getTower() instanceof rtr.objects.towerhead.TowerWaterCatapult;
+                        if (towerSubMissile != null && !tiltaOneBlock) {
+                            this.font.drawString(this.x + 315, this.y + row3ListY + 31, Text.getText("playSelectedObjectPanel.chargedDamage"), Text.FontType.BODY, 2);
+""",
+    ),
+    (
+        """                        row3ListY += 12;
+                        if (towerSubMissile != null) {
+                            this.font.drawString(this.x + 315, this.y + row3ListY + 31, Text.getText("playSelectedObjectPanel.unchargedDamage"), Text.FontType.BODY, 2);
+                            row3ListY += 16;
+""",
+        """                        if (!tiltaOneBlock || towerSubMissile == null) {
+                            row3ListY += 12;
+                        }
+                        if (towerSubMissile != null) {
+                            if (!tiltaOneBlock) {
+                                this.font.drawString(this.x + 315, this.y + row3ListY + 31, Text.getText("playSelectedObjectPanel.unchargedDamage"), Text.FontType.BODY, 2);
+                                row3ListY += 16;
+                            }
+""",
+    ),
+]
+
 # --- SUMMONING HOUSE AND ROAD CAMP IN THEIR TABS (TILTA-PATCH-48, 2.20.3)
 # Both landed on Defense > Miscellaneous only because it had a free cell. The house now
 # goes to Magic (PATCH-16), the camp to Civics next to the Way Maker Shack and the foreman
@@ -4591,5 +4628,9 @@ if __name__ == "__main__":
     patch_extra(SRC / "rtr/gui/states/playstate/RightPanel.java", build_toggle_right_panel, M47)
     patch_extra(SRC / "rtr/states/PlayState.java", build_toggle_play_state, M47)
     patch_extra(SRC / "rtr/gui/states/shared/RightObjectDescriptionPanel.java", build_toggle_hover, M47)
+
+    # --- the water catapult's damage in one block (2.20.7): anchors are this block's final text
+    patch_extra(SRC / "rtr/gui/states/playstate/SelectedObjectPanel.java", catapult_damage_block,
+                "TILTA-PATCH-49")
 
     print("Готово.")
