@@ -101,6 +101,7 @@ public final class Tilta {
     private static final String KEY_TOLL_INSTABILITY = "soulAnchor.branch.toll.instabilityPercent";
     // --- Water catapult (2.19.0)
     private static final String KEY_CATAPULT_DAMAGE = "catapult.damage.multiplier";
+    private static final String KEY_CATAPULT_RANGE = "catapult.range";
     private static final String KEY_CATAPULT_SOAK_TICKS = "catapult.soak.ticks";
     private static final String KEY_CATAPULT_CHILL_MULTIPLIER = "catapult.chill.multiplier";
     private static final String KEY_CATAPULT_CHILL_TICKS = "catapult.chill.ticks";
@@ -332,6 +333,13 @@ public final class Tilta {
     private static final int DEF_CATAPULT_ESSENCE = 12;
     /** Tank of the ice stage: a shot can never cost more. */
     private static final int MAX_CATAPULT_ESSENCE = 250;
+    // 15 tiles since 2.20.5 (14 from 2.19.0). A base value: tower.range.multiplier and the beacon
+    // aura apply on top of it (WaterCatapultTowerHeadFlags.getDistance, TiltaTargeting).
+    private static final int DEF_CATAPULT_RANGE = 15;
+    /** Inside TiltaCatapult.DEAD_ZONE the catapult never fires, so a smaller range would silence it. */
+    private static final int MIN_CATAPULT_RANGE = TiltaCatapult.DEAD_ZONE + 1;
+    /** The same ceiling as the other radius settings. */
+    private static final int MAX_CATAPULT_RANGE = 64;
     // Building toggles: all in the menu except the summoning house, which is in beta and untested
     // in a real game (2.20.0).
     private static final boolean DEF_BEACON_ENABLED = true;
@@ -705,6 +713,7 @@ public final class Tilta {
     private static volatile int catapultChillTicks = DEF_CATAPULT_CHILL_TICKS;
     private static volatile int catapultRainTicks = DEF_CATAPULT_RAIN_TICKS;
     private static volatile int catapultEssence = DEF_CATAPULT_ESSENCE;
+    private static volatile int catapultRange = DEF_CATAPULT_RANGE;
 
     // building toggles in the build menu
     private static volatile boolean buildBeacon = DEF_BEACON_ENABLED;
@@ -1601,6 +1610,17 @@ public final class Tilta {
         return catapultEssence;
     }
 
+    /**
+     * Base firing range of the catapult in tiles, MIN_CATAPULT_RANGE .. 64, before
+     * tower.range.multiplier and the beacon aura. A building parameter: the tuning switch does not
+     * touch it. WaterCatapultTowerHeadFlags.getDistance reads it on every call, so a change applies
+     * without a restart.
+     */
+    public static int catapultRange() {
+        refreshIfNeeded();
+        return catapultRange;
+    }
+
     // ------------------------------------------------------------------ building toggles (2.20.0)
     //
     // Whether a NEW building of this type may be placed: the menu, click, hover and placement
@@ -1908,6 +1928,8 @@ public final class Tilta {
                 MIN_CATAPULT_RAIN_TICKS, MAX_CATAPULT_RAIN_TICKS, KEY_CATAPULT_RAIN_TICKS);
         catapultEssence = parseInt(p.getProperty(KEY_CATAPULT_ESSENCE), DEF_CATAPULT_ESSENCE,
                 0, MAX_CATAPULT_ESSENCE, KEY_CATAPULT_ESSENCE);
+        catapultRange = parseInt(p.getProperty(KEY_CATAPULT_RANGE), DEF_CATAPULT_RANGE,
+                MIN_CATAPULT_RANGE, MAX_CATAPULT_RANGE, KEY_CATAPULT_RANGE);
 
         // building toggles: only the menu and placing new ones, existing ones keep working
         buildBeacon = parseBoolean(p.getProperty(KEY_BEACON_ENABLED), DEF_BEACON_ENABLED);
@@ -1938,7 +1960,8 @@ public final class Tilta {
                 + "-" + anchorPeriodStep + "/stage gateLimit=" + anchorGateLimit + "%"
                 + " | reclaimer: radius=" + reclaimerRadius
                 + " period=" + reclaimerMin + ".." + reclaimerMax + "t"
-                + " | catapult: damage=x" + fmt(catapultDamage) + " soak=" + catapultSoakTicks
+                + " | catapult: damage=x" + fmt(catapultDamage) + " range=" + catapultRange
+                + " soak=" + catapultSoakTicks
                 + "t chill=x" + fmt(catapultChillMultiplier) + "/" + catapultChillTicks + "t"
                 + " rain=" + catapultRainTicks + "t/shot ice=" + catapultEssence + " essence/shot"
                 + " | not in build menu:" + (buildOff.isEmpty() ? " none" : buildOff)
@@ -2298,6 +2321,10 @@ public final class Tilta {
             sb.append("# Damage multiplier for catapult shots only, on top of\n");
             sb.append("# tower.damage.multiplier and the beacon aura.\n");
             sb.append(KEY_CATAPULT_DAMAGE).append("=").append(fmt(DEF_CATAPULT_DAMAGE)).append("\n");
+            sb.append("# Firing range in tiles, before tower.range.multiplier and the beacon aura.\n");
+            sb.append("# " + DEF_CATAPULT_RANGE + " is the catapult's own. It never aims closer than " + TiltaCatapult.DEAD_ZONE
+                    + " tiles, so " + MIN_CATAPULT_RANGE + " .. " + MAX_CATAPULT_RANGE + ".\n");
+            sb.append(KEY_CATAPULT_RANGE).append("=").append(DEF_CATAPULT_RANGE).append("\n");
             sb.append("# Soaked: a fire elemental hit by the catapult does not regenerate for this\n");
             sb.append("# many ticks (60 = 1 second). 501 outlasts its 500-tick regen timer. 0 = off.\n");
             sb.append(KEY_CATAPULT_SOAK_TICKS).append("=").append(DEF_CATAPULT_SOAK_TICKS).append("\n");

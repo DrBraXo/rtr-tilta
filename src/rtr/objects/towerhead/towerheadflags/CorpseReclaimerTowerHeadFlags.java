@@ -42,4 +42,16 @@ public class CorpseReclaimerTowerHeadFlags extends TowerHeadFlags {
         this.canTargetObject = false;
         this.canTargetCoordinates = false;
     }
+
+    /**
+     * Radius from the config on every call (reclaimer.radius, radiusPerUpgrade). Head flags are
+     * built once per stage and cached, so the panel circle kept the startup radius while the tower
+     * itself (TowerCorpseReclaimer) already used the new one. No MONSTER in targetMobGroups, so
+     * tower.range.multiplier does not scale it.
+     */
+    @Override
+    public int getDistance() {
+        return Tilta.reclaimerRadius(SoulAnchorTowerHeadFlags.stageIndex(this.upgradeStage),
+                SoulAnchorTowerHeadFlags.branchIndex(this.upgradeStage));
+    }
 }

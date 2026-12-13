@@ -136,6 +136,7 @@ public class TiltaSelfTest {
         // 804 = 4 bucket moves x 201 ticks of the well's rain collection; 12 is the essence rate from the spec
         eq("дождь по умолчанию: выстрел за 804 тика", 804, Tilta.catapultRainTicksPerShot());
         eq("лёд по умолчанию: 12 эссенции за выстрел", 12, Tilta.catapultEssencePerShot());
+        eq("дальность катапульты по умолчанию: 15 клеток", 15, Tilta.catapultRange());
         check("шаблон создан в cwd, а не рядом с классами", cfg.isFile());
         check("шаблон непустой", cfg.length() > 100L);
     }
@@ -179,7 +180,7 @@ public class TiltaSelfTest {
             "soulAnchor.radius", "soulAnchor.periodTicks",
             "soulAnchor.periodTicksPerUpgrade", "soulAnchor.maxGateInstabilityPercent",
             "soulAnchor.essencePerSoul",
-            "catapult.damage.multiplier", "catapult.soak.ticks",
+            "catapult.damage.multiplier", "catapult.range", "catapult.soak.ticks",
             "catapult.chill.multiplier", "catapult.chill.ticks",
             "catapult.rain.ticksPerShot", "catapult.essencePerShot",
             "beacon.enabled", "reclaimer.enabled", "soulAnchor.enabled", "catapult.enabled",
@@ -208,6 +209,7 @@ public class TiltaSelfTest {
         eq("catapult chill ticks из шаблона", 600, Tilta.catapultChillTicks());
         eq("catapult rain из шаблона", 804, Tilta.catapultRainTicksPerShot());
         eq("catapult essence из шаблона", 12, Tilta.catapultEssencePerShot());
+        eq("catapult range из шаблона", 15, Tilta.catapultRange());
         // building toggles are read from the template exactly as written
         check("маяк из шаблона в меню", Tilta.beaconEnabled());
         check("утилизатор из шаблона в меню", Tilta.reclaimerEnabled());
@@ -399,6 +401,20 @@ public class TiltaSelfTest {
         Thread.sleep(WAIT);
         eq("мусор в rain.ticksPerShot -> рекомендуемые 804", 804, Tilta.catapultRainTicksPerShot());
         eq("essencePerShot — механика постройки, выключатель её не трогает", 30, Tilta.catapultEssencePerShot());
+
+        // catapult range: below the dead zone the catapult could never fire, so the floor is DEAD_ZONE + 1
+        write(cfg, "catapult.range=2\n");
+        Thread.sleep(WAIT);
+        eq("range ниже мёртвой зоны зажат до 4", 4, Tilta.catapultRange());
+        write(cfg, "catapult.range=999\n");
+        Thread.sleep(WAIT);
+        eq("range выше 64 зажат", 64, Tilta.catapultRange());
+        write(cfg, "catapult.range=abc\n");
+        Thread.sleep(WAIT);
+        eq("мусор в range -> 15", 15, Tilta.catapultRange());
+        write(cfg, "enabled=false\ncatapult.range=20\n");
+        Thread.sleep(WAIT);
+        eq("range — база постройки, выключатель тюнинга её не трогает", 20, Tilta.catapultRange());
 
         // 2.20.0: building toggles are reread on the fly and decide the menu via TiltaBuildMenu
         write(cfg, "beacon.enabled=false\nsoulLantern.enabled=true\nroadCamp.enabled=off\n");

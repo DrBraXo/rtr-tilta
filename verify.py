@@ -194,7 +194,7 @@ SEMANTIC_CHECKS = {
     "rtr/objects/towerhead/towerheadflags/TowerHeadFlagFactory.class": [b"WaterCatapultTowerHeadFlags"],
     "rtr/map/tileSets/objects/WaterCatapult.class": [b"rtr/tilta/TiltaText", b"Upgrade3Ice"],
     "rtr/objects/towerhead/towerheadflags/WaterCatapultTowerHeadFlags.class": [
-        b"catapultEssencePerShot", b"REINFORCED_WATER_CATAPULT_SHOT", b"ICE_CATAPULT_SHOT",
+        b"catapultEssencePerShot", b"catapultRange", b"REINFORCED_WATER_CATAPULT_SHOT", b"ICE_CATAPULT_SHOT",
         b"HEAVY_WATER_CATAPULT_SHOT", b"MONSTER",
     ],
     "rtr/objects/objectflags/towers/WaterCatapultFlags.class": [
@@ -1545,6 +1545,35 @@ for _flags, (_meth, _head) in _TOWERS.items():
         fail(f"{_head}.{_meth}: механика множит на tower.range.multiplier, а круг — нет")
 notes.append("радиус наших башен: круг и механика по одной формуле, с одной крутилкой")
 
+# --- 2.20.5: the radius of our towers in the panel follows the config without a restart.
+#
+# Head flags are built once per tower type and stage and cached for the whole game, so a radius
+# set in configTower stayed in the panel circle and in the vanilla target search until a restart,
+# while the towers themselves already read the config on every call. Each of our heads overrides
+# getDistance() and reads its config getter there, and scales by tower.range.multiplier exactly
+# when it declares MONSTER, the rule of the patched TowerHeadFlags.getDistance().
+_LIVE_RADIUS = {
+    "WaterCatapult": "Tilta.catapultRange()",
+    "SoulAnchor": "Tilta.soulAnchorRadius()",
+    "CorpseReclaimer": "Tilta.reclaimerRadius(",
+    "SupportBeacon": "Tilta.auraRadius(",
+}
+for _flags, _getter in _LIVE_RADIUS.items():
+    _ft = (ROOT / f"src/rtr/objects/towerhead/towerheadflags/{_flags}TowerHeadFlags.java").read_text(encoding="utf-8")
+    _i = _ft.find("public int getDistance() {")
+    if _i < 0:
+        fail(f"{_flags}TowerHeadFlags: нет getDistance() — радиус в панели не подхватит конфиг до перезапуска")
+        continue
+    _body = _ft[_i:_ft.find("\n    }\n", _i)]
+    if _getter not in _body:
+        fail(f"{_flags}TowerHeadFlags.getDistance: не читает {_getter} — радиус застынет на значении при запуске")
+    _declares = "targetMobGroups.add(MobBase.MobGroup.MONSTER)" in _ft
+    if ("towerRangeMultiplier()" in _body) != _declares:
+        fail(f"{_flags}TowerHeadFlags.getDistance: tower.range.multiplier "
+             + ("не применяется, хотя голова объявляет MONSTER" if _declares
+                else "применяется, хотя голова не объявляет MONSTER"))
+notes.append("радиус наших башен в панели — из конфига на ходу; tower.range только у бьющих MONSTER")
+
 # --- 2.14.3: every mod building can be demolished.
 #
 # Without allowDismantle the panel has no demolish button, and a placed Soul Lantern or
@@ -2492,7 +2521,11 @@ else:
         ("ствол готовой", _put_ints(_cfm, "protected void configBuilt();", "ammoMax"), [10]),
         ("ствол на стройке апгрейда", _put_ints(_cfm, "protected void configConstruction();", "ammoMax"), [10]),
         ("бак льда", _put_ints(_cfm, "protected void configBuilt();", "energyMax"), [250]),
-        ("дальность", _put_ints(_hfm, "protected void configTower();", "distance"), [14]),
+        # 2.20.5: the range moved to the config (catapult.range), default 15 at the player's request
+        # (the 2.19.0 table said 14); that the head reads it is held by the live-radius check.
+        ("дальность по умолчанию (catapult.range)",
+         [int(_m.group(1)) for _m in [re.search(r"static final int DEF_CATAPULT_RANGE = (\d+);",
+          (ROOT / "src/rtr/tilta/Tilta.java").read_text(encoding="utf-8"))] if _m], [15]),
         ("перезарядка по стадиям", _static_int_arrays(_hfm).get("RELOAD_RATE"), [200, 175, 150, 150]),
         ("выстрел по стадиям", _static_int_arrays(_hfm).get("FIRE_RATE"), [150, 125, 100, 100]),
     )
@@ -2612,6 +2645,20 @@ def _const(expr):
         expr = _consts[expr].strip()
     if expr in ("true", "false"):
         return expr == "true"
+    # A sum (2.20.5): MIN_CATAPULT_RANGE = TiltaCatapult.DEAD_ZONE + 1. Spaces around the operator,
+    # as the code writes it, keep a negative literal like -1 from being split.
+    _parts = re.split(r"\s+([+-])\s+", expr)
+    if len(_parts) > 1:
+        _total = _const(_parts[0])
+        for _op, _term in zip(_parts[1::2], _parts[2::2]):
+            _total = _total + _const(_term) if _op == "+" else _total - _const(_term)
+        return _total
+    # A constant of another rtr.tilta class, e.g. TiltaCatapult.DEAD_ZONE.
+    _other = re.fullmatch(r"(Tilta\w*)\.([A-Z_]\w*)", expr)
+    if _other:
+        _src = re.sub(r"\s+", " ", (ROOT / f"src/rtr/tilta/{_other.group(1)}.java").read_text(encoding="utf-8"))
+        _values = dict(re.findall(r"static final (?:int|float|double|long) (\w+) = ([^;]+);", _src))
+        return float(_values[_other.group(2)].strip().rstrip("fFdDlL"))
     return float(expr.rstrip("fFdDlL"))
 _parsed = {}
 for _m in re.finditer(r"(clampRange\()?(parseInt|parseMultiplier|parseStep|parseBoolean)\(p\.getProperty\((KEY_\w+)\)([^;]*?)\)(, ([^,;]+), ([^;)]+)\))?;", _tilta_src):

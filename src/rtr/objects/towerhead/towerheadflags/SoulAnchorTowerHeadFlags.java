@@ -41,6 +41,17 @@ public class SoulAnchorTowerHeadFlags extends TowerHeadFlags {
     }
 
     /**
+     * Radius from the config on every call (soulAnchor.radius). Head flags are built once per stage
+     * and cached, so the value set in configTower kept the panel circle at the startup radius while
+     * the tower itself (TowerSoulAnchor) already used the new one. Scaled like every tower that
+     * targets MONSTER, the same formula as the tower.
+     */
+    @Override
+    public int getDistance() {
+        return Tilta.scaleUp(Tilta.soulAnchorRadius(), Tilta.towerRangeMultiplier());
+    }
+
+    /**
      * BASE -> 0, UPGRADE_1 -> 1, UPGRADE_2 -> 2, any fourth-tier branch -> 3.
      *
      * The branches live in the vanilla constants FIRE / ICE / LIGHTNING / POISON: they

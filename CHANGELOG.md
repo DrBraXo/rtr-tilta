@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.20.5
+
+- The Water Catapult's firing range is a setting, `catapult.range`, 15 tiles by default; it was a
+  fixed 14. It is the base range: `tower.range.multiplier` and the beacon aura apply on top of it.
+  The configurator shows it as Water Catapult > Firing range; the floor is 4, because the catapult
+  never aims closer than 3 tiles.
+- Radius settings of Tilta towers apply without a restart. The towers read the setting at once, but
+  the range circle in their panel and the vanilla target search kept the radius from game start.
+
 ## 2.20.4
 
 - Building descriptions are shorter and fit every panel that shows them. The Soul Anchor's text ran

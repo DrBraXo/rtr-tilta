@@ -461,7 +461,7 @@
    "step": 1,
    "unit": "tiles",
    "title": "Radius",
-   "description": "Both the monster and the Cullis Gate must be inside it."
+   "description": "Base radius, before Tower range. Both the monster and the Cullis Gate must be inside it."
   },
   {
    "key": "soulAnchor.periodTicks",
@@ -582,6 +582,18 @@
    "unit": "x",
    "title": "Catapult damage",
    "description": "On top of tower damage and the beacon aura. 1.0 is balanced."
+  },
+  {
+   "key": "catapult.range",
+   "module": "catapult",
+   "type": "int",
+   "default": 15,
+   "min": 4,
+   "max": 32,
+   "step": 1,
+   "unit": "tiles",
+   "title": "Firing range",
+   "description": "Base range, before Tower range and the beacon aura. It never aims closer than 3 tiles."
   },
   {
    "key": "catapult.soak.ticks",

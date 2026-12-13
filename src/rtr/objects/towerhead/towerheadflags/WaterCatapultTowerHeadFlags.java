@@ -8,7 +8,8 @@ import rtr.resources.ResourceModule;
 import rtr.tilta.Tilta;
 
 /**
- * Water catapult head (2.19.0): sling pace per stage, range 14,
+ * Water catapult head (2.19.0): sling pace per stage, base range from catapult.range
+ * (15 tiles by default since 2.20.5),
  * lobbing over walls (CollisionHeight.NONE, like the ballista).
  *
  * MONSTER in targetMobGroups: by it the patched TowerHeadFlags getters
@@ -22,7 +23,6 @@ public class WaterCatapultTowerHeadFlags extends TowerHeadFlags {
 
     /** stageIndex of the ice stage: it has its own head sheet (TiltaHeadSheet). */
     public static final int STAGE_ICE = 3;
-    private static final int DISTANCE = 14;
     // vanilla sling pace per stage: cycle R + F + 1 = 351 / 301 / 251 / 251
     private static final int[] RELOAD_RATE = {200, 175, 150, 150};
     private static final int[] FIRE_RATE = {150, 125, 100, 100};
@@ -47,7 +47,7 @@ public class WaterCatapultTowerHeadFlags extends TowerHeadFlags {
         this.canTargetMob = true;
         this.canTargetObject = true;
         this.targetMobGroups.add(MobBase.MobGroup.MONSTER);
-        this.distance = DISTANCE;
+        this.distance = Tilta.catapultRange();
         this.reloadRate = RELOAD_RATE[stage];
         this.fireRate = FIRE_RATE[stage];
         this.missileType = missileFor(stage);
@@ -55,6 +55,17 @@ public class WaterCatapultTowerHeadFlags extends TowerHeadFlags {
             // without essence the ice stage fires U2 water (TowerBase.canFireAltAmmo)
             this.altMissileType = MissileModule.MissileType.REINFORCED_WATER_CATAPULT_SHOT;
         }
+    }
+
+    /**
+     * Base range from the config on every call (catapult.range): head flags are built once per stage
+     * and cached, so the value set in configTower would stay until a restart. Scaled the way
+     * TowerHeadFlags.getDistance scales every tower that targets MONSTER; TiltaTargeting adds the
+     * beacon aura on top.
+     */
+    @Override
+    public int getDistance() {
+        return Tilta.scaleUp(Tilta.catapultRange(), Tilta.towerRangeMultiplier());
     }
 
     /** Cost of an ice shot, read from config on every call: one head per stage lives the whole game. */

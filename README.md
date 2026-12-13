@@ -1,4 +1,4 @@
-# Tilta 2.20.4 for Rise to Ruins
+# Tilta 2.20.5 for Rise to Ruins
 
 Tilta is an unofficial mod for [Rise to Ruins](https://store.steampowered.com/app/328080/)
 (Update 2d, the current Steam version). It adds tower tuning, seven new buildings, a target
@@ -29,7 +29,8 @@ want to keep playing such a save without it.)
 ## Features
 
 - **Tuning dials**: damage, firing range and attack speed of your towers, plus monster pressure
-  and monster health for difficulty. Changes apply while the game runs, no restart needed.
+  and monster health for difficulty. Every Tilta tower also has its own base radius, applied before
+  those multipliers. Changes apply while the game runs, no restart needed.
 - **New buildings**, most of them with upgrades:
   - **Support Beacon**: boosts the damage, attack speed and range of towers around it, paid in essence.
   - **Water Catapult**: splash shots of dirty water that stop fire elementals regenerating; at the top

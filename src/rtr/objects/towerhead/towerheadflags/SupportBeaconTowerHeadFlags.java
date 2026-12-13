@@ -37,4 +37,15 @@ public class SupportBeaconTowerHeadFlags extends TowerHeadFlags {
         this.canTargetObject = false;
         this.canTargetCoordinates = false;
     }
+
+    /**
+     * Aura radius from the config on every call (beacon.aura.radius, radiusPerUpgrade). Head flags
+     * are built once per stage and cached, so the panel circle kept the startup radius while the
+     * beacon itself (TowerSupportBeacon) already used the new one. Not scaled by
+     * tower.range.multiplier, see the class comment.
+     */
+    @Override
+    public int getDistance() {
+        return Tilta.auraRadius(SoulAnchorTowerHeadFlags.stageIndex(this.upgradeStage));
+    }
 }
