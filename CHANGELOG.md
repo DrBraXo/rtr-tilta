@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.20.8
+
+- The selected-tower panel no longer runs past its frame for any tower. With a second missile (Ice
+  Ballista and the like) the Uncharged Damage block is one line under the Charged block, such as
+  "Uncharged Piercing (144-230)", which saves a heading and a gap. The "Tilta: DMG / RNG / SPD" line,
+  the same on every tower and already counted in the damage numbers, is drawn last and only while it
+  still fits above the frame.
+
 ## 2.20.7
 
 - The selected Ice Catapult panel fits again: the beacon line used to run off its bottom. The

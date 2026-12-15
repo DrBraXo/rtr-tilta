@@ -1,4 +1,4 @@
-# Tilta 2.20.7 for Rise to Ruins
+# Tilta 2.20.8 for Rise to Ruins
 
 Tilta is an unofficial mod for [Rise to Ruins](https://store.steampowered.com/app/328080/)
 (Update 2d, the current Steam version). It adds tower tuning, seven new buildings, a target

@@ -1832,6 +1832,19 @@ _nw = _nw[:_nw.find("\n    }\n")]
 if "TiltaFocus.Mode.RANDOM" not in _nw:
     fail("TiltaForeman.nearestWithinGroups не уступает Completely random — строители снова пойдут к ближайшей стройке")
 notes.append("Completely random: общий список стройки перемешан, сортировка по расстоянию не вмешивается")
+
+# --- 2.20.8: the right column of the selected-building panel stays inside its fixed-height frame.
+# A second missile is one "Uncharged" line under the first block (PATCH-49), and the Tilta
+# multipliers line, the same on every tower, is drawn last and only if it still fits (PATCH-50).
+_sop = (ROOT / "src/rtr/gui/states/playstate/SelectedObjectPanel.java").read_text(encoding="utf-8")
+_i_aura = _sop.find("String tiltaAura = rtr.tilta.TiltaTargeting.auraLine(selectedObject);")
+_i_mods = _sop.find("if (tiltaMods != null && row3ListY <= rtr.tilta.TiltaPanel.lastLineTop(this.panel.getHeight()))")
+if _i_aura < 0 or _i_mods < _i_aura:
+    fail("SelectedObjectPanel: строка множителей Tilta не последняя или без проверки места — "
+         "у башни со вторым снарядом под маяком панель снова вылезет за рамку")
+if 'Text.getText("playSelectedObjectPanel.unchargedDamage")' in _sop:
+    fail("SelectedObjectPanel: снова отдельный блок Uncharged Damage с заголовком — места под наши строки не хватит")
+notes.append("панель выбранной башни: второй снаряд одной строкой, множители Tilta последними и только если влезают")
 # (4) Icon: on the Foreman's Office whenever the mode is not Default (the player's request), in
 #     the slot after pause/demolish; the ring is there too.
 _si = _tfo[_tfo.find("public static boolean showIconOn("):]

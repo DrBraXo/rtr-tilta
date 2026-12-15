@@ -916,6 +916,8 @@ public class TiltaSelfTest {
         eq("значок без паузы — слот паузы", 4, rtr.tilta.TiltaFocus.iconSlot(false, false));
         eq("на паузе — следующий слот", 36, rtr.tilta.TiltaFocus.iconSlot(true, false));
         eq("пауза и снос — третий слот", 68, rtr.tilta.TiltaFocus.iconSlot(true, true));
+        // objectPanel.png is 159 px high: 12 px of frame, a 15 px line, the column starts at +31
+        eq("панель выбранного здания: верх последней строки не ниже 101", 101, rtr.tilta.TiltaPanel.lastLineTop(159));
         boolean square = rtr.tilta.TiltaFocus.ICON.length == 24;
         boolean colored = true;
         for (String row : rtr.tilta.TiltaFocus.ICON) {

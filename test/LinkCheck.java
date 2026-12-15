@@ -114,6 +114,7 @@ public class LinkCheck {
         methodExists(cl, "rtr.tilta.Tilta", "catapultRainTicksPerShot");
         methodExists(cl, "rtr.tilta.Tilta", "catapultEssencePerShot");
         methodExists(cl, "rtr.tilta.Tilta", "catapultRange");
+        methodExists(cl, "rtr.tilta.TiltaPanel", "lastLineTop");
         methodExists(cl, "rtr.objects.towerhead.TowerWaterCatapult", "tiltaPanelLine");
         methodExists(cl, "rtr.objects.towerhead.towerheadflags.WaterCatapultTowerHeadFlags", "stageIndex");
         methodExists(cl, "rtr.objects.towerhead.towerheadflags.WaterCatapultTowerHeadFlags", "getFireEnergyCost");

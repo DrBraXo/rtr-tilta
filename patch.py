@@ -4303,22 +4303,24 @@ build_toggle_hover = [
     ),
 ]
 
-# --- WATER CATAPULT DAMAGE IN ONE BLOCK (TILTA-PATCH-49, 2.20.7)
-# The ice catapult has a second missile (plain water while the tank is empty), so the vanilla
-# panel drew two headed blocks, Charged and Uncharged Damage, each with a gap after it. Our lines
-# (multipliers, water/ice/rain, Target, the beacon aura) sit under them, and the last one ran out
-# of the panel. The catapult is ours: one "Damage" heading over both lines saves a heading and a
-# gap, 28 px. Vanilla towers with a second missile keep the vanilla layout. Applied last: the
-# anchors are the final text of this block.
+# --- ONE DAMAGE BLOCK FOR A SECOND MISSILE (TILTA-PATCH-49, 2.20.7 catapult, 2.20.8 every tower)
+# A tower with a second missile got two headed blocks, Charged and Uncharged Damage, with a gap
+# after each. Our lines (multipliers, water/ice/rain, Target, the beacon aura) sit under them and
+# ran off the fixed-height panel: Ice Catapult in 2.20.6, Ice Ballista in 2.20.7. Now the second
+# missile is an "Uncharged" line right under the first block: minus a heading and a gap, 28 px.
+# The water catapult is ours and reads Damage, Ice and Water, as the player asked. Applied after
+# every other edit: the anchors are the final text of this block.
 catapult_damage_block = [
     (
         """                        if (towerSubMissile != null) {
                             this.font.drawString(this.x + 315, this.y + row3ListY + 31, Text.getText("playSelectedObjectPanel.chargedDamage"), Text.FontType.BODY, 2);
 """,
-        """                        // TILTA-PATCH-49: the water catapult gets one Damage block, Ice and the Water it throws
-                        // without essence: two headings and two gaps did not fit above our own lines.
-                        boolean tiltaOneBlock = selectedObject.getTower() instanceof rtr.objects.towerhead.TowerWaterCatapult;
-                        if (towerSubMissile != null && !tiltaOneBlock) {
+        """                        // TILTA-PATCH-49: one damage block for every tower with a second missile. Two headed
+                        // blocks with a gap after each did not fit above our own lines (Ice Catapult, Ice
+                        // Ballista): the second missile is an "Uncharged" line under the first. The water
+                        // catapult is ours and reads Damage, Ice and Water (2.20.7).
+                        boolean tiltaCatapult = selectedObject.getTower() instanceof rtr.objects.towerhead.TowerWaterCatapult;
+                        if (towerSubMissile != null && !tiltaCatapult) {
                             this.font.drawString(this.x + 315, this.y + row3ListY + 31, Text.getText("playSelectedObjectPanel.chargedDamage"), Text.FontType.BODY, 2);
 """,
     ),
@@ -4328,14 +4330,50 @@ catapult_damage_block = [
                             this.font.drawString(this.x + 315, this.y + row3ListY + 31, Text.getText("playSelectedObjectPanel.unchargedDamage"), Text.FontType.BODY, 2);
                             row3ListY += 16;
 """,
-        """                        if (!tiltaOneBlock || towerSubMissile == null) {
+        """                        if (towerSubMissile == null) {
                             row3ListY += 12;
                         }
                         if (towerSubMissile != null) {
-                            if (!tiltaOneBlock) {
-                                this.font.drawString(this.x + 315, this.y + row3ListY + 31, Text.getText("playSelectedObjectPanel.unchargedDamage"), Text.FontType.BODY, 2);
-                                row3ListY += 16;
-                            }
+""",
+    ),
+    (
+        """                            for (MobBase.DamageType d : towerSubMissile.getDamageTypesMax().keySet()) {
+                                this.font.drawString(this.x + 315, this.y + row3ListY + 31, "$GRE1"
+""",
+        """                            for (MobBase.DamageType d : towerSubMissile.getDamageTypesMax().keySet()) {
+                                this.font.drawString(this.x + 315, this.y + row3ListY + 31, (tiltaCatapult ? "$GRE1" : "$GRE1Uncharged ")
+""",
+    ),
+]
+
+# --- TILTA MULTIPLIERS LINE LAST, ONLY IF IT FITS (TILTA-PATCH-50, 2.20.8)
+# The "Tilta: DMG x.. RNG x.. SPD x.." line is the same on every tower, and the damage numbers
+# above it already include the multipliers. It moves to the end of our lines and is drawn only
+# while it still ends above the panel frame (TiltaPanel.lastLineTop), so no combination of
+# damage blocks, Target and the beacon line runs off the panel again.
+multipliers_line_last = [
+    (
+        """                    if (tiltaMods != null) {
+                        this.font.drawString((float)(this.x + 315), (float)(this.y + row3ListY + 31), tiltaMods, FontType.BODY, 1);
+                        row3ListY += 12;
+                    }
+""",
+        """                    // TILTA-PATCH-50: the multipliers line is drawn last, after the beacon line below
+""",
+    ),
+    (
+        """                        row3ListY += 12; // a text line, see the one above (2.20.7)
+                    }
+""",
+        """                        row3ListY += 12; // a text line, see the one above (2.20.7)
+                    }
+
+                    // The multipliers line goes last, and only while it still fits above the panel frame:
+                    // it is the same on every tower and the numbers above already include it.
+                    if (tiltaMods != null && row3ListY <= rtr.tilta.TiltaPanel.lastLineTop(this.panel.getHeight())) {
+                        this.font.drawString((float)(this.x + 315), (float)(this.y + row3ListY + 31), tiltaMods, FontType.BODY, 1);
+                        row3ListY += 12;
+                    }
 """,
     ),
 ]
@@ -4629,8 +4667,11 @@ if __name__ == "__main__":
     patch_extra(SRC / "rtr/states/PlayState.java", build_toggle_play_state, M47)
     patch_extra(SRC / "rtr/gui/states/shared/RightObjectDescriptionPanel.java", build_toggle_hover, M47)
 
-    # --- the water catapult's damage in one block (2.20.7): anchors are this block's final text
+    # --- one damage block for a second missile (2.20.7, 2.20.8): anchors are this block's final text
     patch_extra(SRC / "rtr/gui/states/playstate/SelectedObjectPanel.java", catapult_damage_block,
                 "TILTA-PATCH-49")
+    # --- the multipliers line last and only if it fits (2.20.8): anchors are PATCH-23 and PATCH-3 text
+    patch_extra(SRC / "rtr/gui/states/playstate/SelectedObjectPanel.java", multipliers_line_last,
+                "TILTA-PATCH-50")
 
     print("Готово.")
